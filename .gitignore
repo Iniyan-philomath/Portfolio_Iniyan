@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+.pnp/
+.pnp.*
+
+# Next.js
+.next/
+out/
+build/
+.vercel/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Environment files
+.env*
+!.env.example
+
+# Local tooling
+.DS_Store
+*.pem
+*.tsbuildinfo
+
+# Editor and backup files
+.claude/
+.vscode/
+.idea/
+*.bak
+*.backup*
+*~

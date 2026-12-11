@@ -1,0 +1,1781 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniyan P. | Embedded Systems Engineer</title>
+    <meta name="description" content="Portfolio of Iniyan P. — Embedded Systems Engineer, IoT Developer & Hardware Enthusiast. Building intelligent systems that sense, think, and move.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+/* ====================================================
+   DESIGN TOKENS & PALETTE
+==================================================== */
+:root {
+    --bg: #050510;
+    --bg2: #0a0a1e;
+    --bg3: #0f0f2a;
+    --card: rgba(10, 10, 30, 0.75);
+    --glass: rgba(255, 255, 255, 0.04);
+
+    --cyan: #00f5ff;
+    --violet: #8b5cf6;
+    --pink: #f472b6;
+    --green: #10b981;
+    --amber: #f59e0b;
+
+    --grad: linear-gradient(135deg, #00f5ff, #8b5cf6, #f472b6);
+    --grad-btn: linear-gradient(135deg, #00f5ff, #8b5cf6);
+    --grad-card: linear-gradient(135deg, rgba(0, 245, 255, 0.08), rgba(139, 92, 246, 0.08));
+
+    --text: #f0f4ff;
+    --text2: #a8b4d0;
+    --muted: #5a6780;
+    --accent: #00f5ff;
+
+    --border: rgba(0, 245, 255, 0.12);
+    --border-h: rgba(0, 245, 255, 0.45);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --radius-lg: 24px;
+    --radius-xl: 32px;
+
+    --sh: 0 8px 32px rgba(0, 0, 0, 0.4);
+    --sh-lg: 0 20px 60px rgba(0, 0, 0, 0.5);
+    --glow: 0 0 40px rgba(0, 245, 255, 0.2);
+    --glow-v: 0 0 40px rgba(139, 92, 246, 0.2);
+
+    --nav: rgba(5, 5, 16, 0.88);
+    --tr: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --tr-f: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --tr-b: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ao: 0.32;
+}
+
+[data-theme="light"] {
+    --bg: #f5f7ff;
+    --bg2: #edf0ff;
+    --bg3: #e2e7ff;
+    --card: rgba(255, 255, 255, 0.88);
+    --glass: rgba(255, 255, 255, 0.75);
+    --cyan: #5b21b6;
+    --violet: #2563eb;
+    --pink: #db2777;
+    --accent: #5b21b6;
+    --text: #0f172a;
+    --text2: #334155;
+    --muted: #64748b;
+    --border: rgba(91, 33, 182, 0.14);
+    --border-h: rgba(91, 33, 182, 0.5);
+    --sh: 0 8px 32px rgba(91, 33, 182, 0.08);
+    --sh-lg: 0 20px 60px rgba(91, 33, 182, 0.14);
+    --glow: 0 0 40px rgba(91, 33, 182, 0.15);
+    --glow-v: 0 0 40px rgba(37, 99, 235, 0.15);
+    --nav: rgba(245, 247, 255, 0.92);
+    --grad: linear-gradient(135deg, #5b21b6, #2563eb, #db2777);
+    --grad-btn: linear-gradient(135deg, #5b21b6, #2563eb);
+    --grad-card: linear-gradient(135deg, rgba(91, 33, 182, 0.07), rgba(37, 99, 235, 0.07));
+    --ao: 0.1;
+}
+
+/* ====================================================
+   RESET & BASICS
+==================================================== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body { font-family: 'Space Grotesk', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; min-height: 100vh; transition: background .5s, color .5s; }
+h1, h2, h3, h4 { font-family: 'Outfit', sans-serif; line-height: 1.2; }
+code, .mono { font-family: 'JetBrains Mono', monospace; }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+ul { list-style: none; }
+button { font-family: inherit; cursor: pointer; }
+
+/* ====================================================
+   AURORA & PARTICLE BACKGROUND
+==================================================== */
+.aurora { position: fixed; inset: 0; z-index: -10; overflow: hidden; pointer-events: none; }
+.blob { position: absolute; border-radius: 50%; filter: blur(95px); opacity: var(--ao); will-change: transform; }
+.blob:nth-child(1) { width: 650px; height: 650px; background: radial-gradient(circle, #00f5ff, transparent 70%); top: -200px; left: -150px; animation: b1 22s ease-in-out infinite; }
+.blob:nth-child(2) { width: 550px; height: 550px; background: radial-gradient(circle, #8b5cf6, transparent 70%); top: 15%; right: -150px; animation: b2 27s ease-in-out infinite; }
+.blob:nth-child(3) { width: 500px; height: 500px; background: radial-gradient(circle, #f472b6, transparent 70%); bottom: 5%; left: 25%; animation: b3 19s ease-in-out infinite; }
+.blob:nth-child(4) { width: 400px; height: 400px; background: radial-gradient(circle, #10b981, transparent 70%); top: 55%; right: 5%; animation: b4 24s ease-in-out infinite; }
+.blob:nth-child(5) { width: 350px; height: 350px; background: radial-gradient(circle, #f59e0b, transparent 70%); bottom: 25%; left: -100px; animation: b5 17s ease-in-out infinite; }
+@keyframes b1 { 0%, 100% { transform: translate(0, 0) scale(1); } 33% { transform: translate(130px, 90px) scale(1.1); } 66% { transform: translate(70px, 180px) scale(0.9); } }
+@keyframes b2 { 0%, 100% { transform: translate(0, 0) scale(1); } 33% { transform: translate(-110px, 70px) scale(1.15); } 66% { transform: translate(-50px, -90px) scale(0.95); } }
+@keyframes b3 { 0%, 100% { transform: translate(0, 0) scale(1) rotate(0deg); } 50% { transform: translate(70px, -55px) scale(1.2) rotate(12deg); } }
+@keyframes b4 { 0%, 100% { transform: translate(0, 0) scale(1); } 25% { transform: translate(-70px, 55px) scale(1.1); } 75% { transform: translate(55px, -70px) scale(0.9); } }
+@keyframes b5 { 0%, 100% { transform: translate(0, 0) scale(1); } 40% { transform: translate(90px, 45px) scale(1.2); } 80% { transform: translate(45px, 90px) scale(0.85); } }
+[data-theme="light"] .blob:nth-child(1) { background: radial-gradient(circle, #5b21b6, transparent 70%); }
+[data-theme="light"] .blob:nth-child(2) { background: radial-gradient(circle, #2563eb, transparent 70%); }
+[data-theme="light"] .blob:nth-child(3) { background: radial-gradient(circle, #db2777, transparent 70%); }
+[data-theme="light"] .blob:nth-child(4) { background: radial-gradient(circle, #059669, transparent 70%); }
+[data-theme="light"] .blob:nth-child(5) { background: radial-gradient(circle, #d97706, transparent 70%); }
+
+#cnv { position: fixed; inset: 0; z-index: -5; pointer-events: none; }
+.grid-ol { position: fixed; inset: 0; z-index: -8; pointer-events: none; background-image: linear-gradient(rgba(0,245,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,245,255,0.03) 1px, transparent 1px); background-size: 60px 60px; mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%); }
+[data-theme="light"] .grid-ol { background-image: linear-gradient(rgba(91, 33, 182, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(91, 33, 182, 0.04) 1px, transparent 1px); }
+
+/* ====================================================
+   CUSTOM CURSOR (LAPTOP ONLY)
+==================================================== */
+.c-dot { width: 8px; height: 8px; background: var(--cyan); border-radius: 50%; position: fixed; pointer-events: none; z-index: 9999; transform: translate(-50%, -50%); mix-blend-mode: screen; transition: background 0.3s; }
+.c-ring { width: 36px; height: 36px; border: 1.5px solid rgba(0, 245, 255, 0.5); border-radius: 50%; position: fixed; pointer-events: none; z-index: 9998; transform: translate(-50%, -50%); transition: width .3s, height .3s, border-color .3s; }
+
+/* ====================================================
+   NAVIGATION
+==================================================== */
+nav { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; padding: 0 5%; height: 72px; display: flex; align-items: center; justify-content: space-between; background: var(--nav); backdrop-filter: blur(20px) saturate(1.8); -webkit-backdrop-filter: blur(20px) saturate(1.8); border-bottom: 1px solid var(--border); transition: var(--tr); }
+nav.scrolled { height: 64px; box-shadow: var(--sh); }
+.logo { display: flex; align-items: center; gap: 12px; font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 1.4rem; }
+.logo-icon { width: 36px; height: 36px; background: var(--grad-btn); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1rem; color: #fff; box-shadow: var(--glow); animation: logopulse 4s ease-in-out infinite; }
+@keyframes logopulse { 0%, 100% { box-shadow: 0 0 20px rgba(0, 245, 255, 0.3); } 50% { box-shadow: 0 0 40px rgba(139, 92, 246, 0.5); } }
+.logo-txt { background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.nav-links { display: flex; gap: 0.25rem; background: var(--glass); border: 1px solid var(--border); border-radius: 50px; padding: 5px; backdrop-filter: blur(10px); }
+.nav-link { padding: 7px 15px; border-radius: 50px; font-weight: 500; font-size: 0.85rem; color: var(--text2); transition: var(--tr-f); }
+.nav-link:hover { color: var(--text); }
+.nav-link.active { background: rgba(0, 245, 255, 0.1); color: var(--cyan); }
+[data-theme="light"] .nav-link.active { background: rgba(91, 33, 182, 0.1); color: var(--cyan); }
+.nav-r { display: flex; align-items: center; gap: 10px; }
+.theme-btn { width: 52px; height: 28px; background: var(--glass); border: 1.5px solid var(--border); border-radius: 50px; cursor: pointer; position: relative; display: flex; align-items: center; padding: 3px; transition: var(--tr); overflow: hidden; }
+.theme-btn:hover { border-color: var(--border-h); box-shadow: var(--glow); }
+.theme-thumb { width: 20px; height: 20px; background: var(--grad-btn); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.62rem; color: #fff; transition: var(--tr-b); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3); }
+[data-theme="light"] .theme-thumb { transform: translateX(24px); }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 8px; border-radius: 8px; border: 1px solid var(--border); background: var(--glass); }
+.hamburger span { width: 22px; height: 2px; background: var(--text); border-radius: 2px; transition: var(--tr); }
+
+/* ====================================================
+   MOBILE MENU
+==================================================== */
+.mob-menu { position: fixed; inset: 0; z-index: 999; background: var(--bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2rem; transform: translateX(100%); transition: transform .4s cubic-bezier(0.4, 0, 0.2, 1); }
+.mob-menu.open { transform: translateX(0); }
+.mob-menu a { font-size: 1.8rem; font-weight: 700; font-family: 'Outfit', sans-serif; color: var(--text2); transition: color .3s; }
+.mob-menu a:hover { color: var(--cyan); }
+
+/* ====================================================
+   HERO SECTION
+==================================================== */
+#hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 110px 5% 60px; position: relative; overflow: hidden; }
+.hero-inner { max-width: 1100px; display: flex; align-items: center; gap: 4rem; z-index: 10; width: 100%; }
+.hero-left { flex: 1.2; text-align: left; }
+.hero-badge { display: inline-flex; align-items: center; gap: 8px; padding: 8px 20px; background: var(--glass); border: 1px solid var(--border); border-radius: 50px; font-size: 0.82rem; font-weight: 500; color: var(--text2); margin-bottom: 1.8rem; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); animation: fadedown .8s ease both; }
+.stat-dot { width: 8px; height: 8px; background: var(--green); border-radius: 50%; animation: sdot 2s ease-in-out infinite; }
+@keyframes sdot { 0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); } 50% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); } }
+.hero-name { font-size: clamp(3rem, 7vw, 5.5rem); font-weight: 900; letter-spacing: -2px; line-height: 1.05; margin-bottom: 1.2rem; animation: fadeup .8s ease .2s both; }
+.hero-name .nm { background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; position: relative; display: inline-block; }
+.hero-name .nm::after { content: 'INIYAN P.'; position: absolute; inset: 0; background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; filter: blur(18px); opacity: 0.35; z-index: -1; }
+.hero-tw { font-family: 'JetBrains Mono', monospace; font-size: clamp(0.95rem, 2.2vw, 1.3rem); font-weight: 500; color: var(--text2); margin-bottom: 1.8rem; min-height: 2.2rem; display: flex; align-items: center; gap: 4px; animation: fadeup .8s ease .35s both; }
+.tw-pre { color: var(--cyan); opacity: 0.7; }
+.tw-cur { width: 2px; height: 1.3em; background: var(--cyan); display: inline-block; animation: blink 1s step-end infinite; border-radius: 2px; }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+.hero-desc { font-size: clamp(0.95rem, 1.8vw, 1.08rem); color: var(--text2); max-width: 540px; line-height: 1.8; margin-bottom: 2.5rem; animation: fadeup .8s ease .5s both; }
+.hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; animation: fadeup .8s ease .65s both; }
+.hero-meta { display: flex; flex-direction: column; gap: 10px; margin-top: 2rem; animation: fadeup .8s ease .8s both; }
+.hero-meta-item { display: flex; align-items: center; gap: 10px; font-size: 0.85rem; color: var(--muted); }
+.hero-meta-item a { color: var(--muted); transition: color .3s; }
+.hero-meta-item a:hover { color: var(--cyan); }
+.hero-meta-item i { width: 16px; color: var(--cyan); font-size: 0.9rem; }
+
+/* Profile Photo Section */
+.hero-right { flex: 0.8; display: flex; flex-direction: column; align-items: center; gap: 1.8rem; animation: fadeup .8s ease .3s both; }
+.photo-wrap { position: relative; width: 280px; height: 280px; }
+.photo-ring { position: absolute; inset: -8px; border-radius: 50%; background: var(--grad); animation: spin 10s linear infinite; padding: 3px; }
+.photo-ring-inner { width: 100%; height: 100%; border-radius: 50%; background: var(--bg); }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.photo-circle { position: absolute; inset: 6px; border-radius: 50%; background: var(--bg2); border: 2px solid var(--border); overflow: hidden; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.photo-circle img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; transition: transform 0.5s ease; }
+.photo-circle:hover img { transform: scale(1.06); }
+.photo-fallback { font-size: 5.5rem; color: var(--cyan); opacity: 0.8; }
+.photo-orbit { position: absolute; width: 44px; height: 44px; background: var(--card); border: 1px solid var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.photo-orbit:nth-child(3) { top: -10px; right: 20px; color: #00f5ff; animation: orb1 4s ease-in-out infinite; }
+.photo-orbit:nth-child(4) { bottom: -5px; left: 10px; color: #8b5cf6; animation: orb2 5s ease-in-out infinite; }
+.photo-orbit:nth-child(5) { top: 50%; right: -15px; color: #f472b6; animation: orb3 3.5s ease-in-out infinite; }
+@keyframes orb1 { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes orb2 { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(10px); } }
+@keyframes orb3 { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(8px); } }
+
+/* Download Resume Button */
+.dl-resume-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 32px;
+    border-radius: 14px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    color: #fff;
+    background: linear-gradient(135deg, #00f5ff, #8b5cf6, #f472b6);
+    background-size: 200% 200%;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    text-decoration: none;
+    box-shadow: 0 4px 28px rgba(0, 245, 255, 0.35), 0 0 0 0 rgba(0, 245, 255, 0.4);
+    animation: dlGradShift 4s ease infinite, dlPulse 2.5s ease-in-out infinite;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+    white-space: nowrap;
+}
+.dl-resume-btn::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+    animation: dlShimmer 2.4s ease-in-out infinite;
+    pointer-events: none;
+}
+.dl-resume-btn:hover {
+    transform: translateY(-4px) scale(1.04);
+    box-shadow: 0 10px 48px rgba(0, 245, 255, 0.55), 0 0 0 4px rgba(0, 245, 255, 0.15);
+}
+.dl-resume-btn:active { transform: translateY(-1px) scale(1.01); }
+.dl-resume-btn .dl-icon {
+    width: 32px;
+    height: 32px;
+    background: rgba(255,255,255,0.18);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+.dl-resume-btn .dl-text { display: flex; flex-direction: column; line-height: 1.15; }
+.dl-resume-btn .dl-text span:first-child { font-size: 0.7rem; font-weight: 500; opacity: 0.85; letter-spacing: 0.8px; text-transform: uppercase; }
+.dl-resume-btn .dl-text span:last-child { font-size: 1rem; font-weight: 800; letter-spacing: -0.2px; }
+@keyframes dlGradShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+@keyframes dlPulse {
+    0%, 100% { box-shadow: 0 4px 28px rgba(0, 245, 255, 0.35), 0 0 0 0 rgba(0, 245, 255, 0.4); }
+    50% { box-shadow: 0 4px 28px rgba(139, 92, 246, 0.45), 0 0 0 6px rgba(0, 245, 255, 0); }
+}
+@keyframes dlShimmer {
+    0% { left: -100%; }
+    60%, 100% { left: 160%; }
+}
+[data-theme="light"] .dl-resume-btn {
+    background: linear-gradient(135deg, #5b21b6, #2563eb, #db2777);
+    box-shadow: 0 4px 28px rgba(91, 33, 182, 0.35);
+}
+
+/* Floating tags in Hero */
+.float-tag { position: absolute; padding: 5px 13px; background: var(--glass); border: 1px solid var(--border); border-radius: 50px; font-size: 0.72rem; font-family: 'JetBrains Mono', monospace; color: var(--text2); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); white-space: nowrap; pointer-events: none; }
+.float-tag:nth-child(1) { top: 12%; left: 2%; animation: ftag 6s ease-in-out infinite; }
+.float-tag:nth-child(2) { top: 22%; right: 2%; animation: ftag 7.5s ease-in-out 1s infinite; }
+.float-tag:nth-child(3) { bottom: 22%; left: 1%; animation: ftag 8s ease-in-out 2s infinite; }
+.float-tag:nth-child(4) { bottom: 30%; right: 2%; animation: ftag 5.5s ease-in-out .5s infinite; }
+@keyframes ftag { 0%, 100% { transform: translateY(0); opacity: .65; } 50% { transform: translateY(-10px); opacity: 1; } }
+
+/* Scroll mouse */
+.scroll-ind { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--muted); font-size: 0.75rem; font-family: 'JetBrains Mono', monospace; animation: fadeup 1s ease 1.2s both; }
+.s-mouse { width: 22px; height: 36px; border: 2px solid var(--border); border-radius: 12px; display: flex; align-items: flex-start; justify-content: center; padding: 4px; }
+.s-wheel { width: 3px; height: 7px; background: var(--cyan); border-radius: 2px; animation: swheel 2s ease-in-out infinite; }
+@keyframes swheel { 0% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(14px); } }
+
+/* ====================================================
+   BUTTONS
+==================================================== */
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: 12px; font-weight: 600; font-size: 0.9rem; font-family: 'Space Grotesk', sans-serif; border: none; transition: var(--tr); position: relative; overflow: hidden; letter-spacing: .3px; }
+.btn::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent); opacity: 0; transition: opacity .3s; }
+.btn:hover::before { opacity: 1; }
+.btn-p { background: var(--grad-btn); color: #fff; box-shadow: 0 4px 24px rgba(0, 245, 255, 0.3); }
+.btn-p:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 8px 40px rgba(0, 245, 255, 0.5); }
+.btn-o { background: var(--glass); border: 1.5px solid var(--border); color: var(--text); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.btn-o:hover { border-color: var(--cyan); color: var(--cyan); transform: translateY(-3px); box-shadow: var(--glow); }
+.btn i { transition: transform .3s; }
+.btn:hover i { transform: translateX(3px); }
+
+/* ====================================================
+   SECTIONS & TITLES
+==================================================== */
+section { padding: 110px 5% 80px; position: relative; z-index: 10; }
+.s-hd { text-align: center; margin-bottom: 4.5rem; }
+.s-eye { display: inline-flex; align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 500; color: var(--cyan); text-transform: uppercase; letter-spacing: 3px; margin-bottom: .8rem; opacity: 0; transform: translateY(20px); transition: opacity .6s, transform .6s; }
+.s-eye.vis { opacity: 1; transform: translateY(0); }
+.s-eye::before, .s-eye::after { content: ''; width: 35px; height: 1px; background: var(--cyan); opacity: .5; }
+.s-title { font-size: clamp(1.9rem, 3.5vw, 2.9rem); font-weight: 800; letter-spacing: -1px; margin-bottom: .8rem; opacity: 0; transform: translateY(30px); transition: opacity .6s .1s, transform .6s .1s; }
+.s-title.vis { opacity: 1; transform: translateY(0); }
+.s-title span { background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.s-sub { font-size: 1rem; color: var(--muted); max-width: 480px; margin: 0 auto; opacity: 0; transform: translateY(20px); transition: opacity .6s .2s, transform .6s .2s; }
+.s-sub.vis { opacity: 1; transform: translateY(0); }
+.s-num { font-family: 'Outfit', sans-serif; font-size: 7rem; font-weight: 900; opacity: .04; position: absolute; top: 40px; right: 5%; line-height: 1; pointer-events: none; user-select: none; }
+.divider { width: 100%; height: 1px; background: linear-gradient(90deg, transparent, var(--border), transparent); margin: 0; }
+
+/* ====================================================
+   ABOUT
+==================================================== */
+.about-wrap { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+.about-h3 { font-size: clamp(1.6rem, 2.5vw, 2.2rem); font-weight: 800; letter-spacing: -1px; margin-bottom: 1.3rem; line-height: 1.25; }
+.about-h3 .hl { background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.about-p { font-size: 1rem; color: var(--text2); line-height: 1.8; margin-bottom: 1.2rem; }
+.tag-row { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.5rem; }
+.tag-c { display: inline-flex; align-items: center; gap: 5px; padding: 7px 14px; background: var(--glass); border: 1px solid var(--border); border-radius: 50px; font-size: .82rem; font-weight: 500; color: var(--text2); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transition: var(--tr); }
+.tag-c:hover { border-color: var(--cyan); color: var(--cyan); transform: translateY(-2px); box-shadow: var(--glow); }
+.tag-c i { font-size: .8rem; color: var(--cyan); }
+.cur-tag { display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px; background: rgba(16,185,129,.08); border: 1px solid rgba(16,185,129,.25); border-radius: 50px; font-size: .87rem; color: #10b981; margin-top: 1.5rem; }
+.cur-dot { width: 7px; height: 7px; background: #10b981; border-radius: 50%; animation: cpulse 2s ease-in-out infinite; }
+@keyframes cpulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .5; transform: scale(1.3); } }
+.stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.sc { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.8rem 1.4rem; text-align: center; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); transition: var(--tr); position: relative; overflow: hidden; }
+.sc::before { content: ''; position: absolute; inset: 0; background: var(--grad-card); opacity: 0; transition: opacity .4s; }
+.sc:hover { transform: translateY(-6px) scale(1.02); border-color: var(--border-h); box-shadow: var(--glow); }
+.sc:hover::before { opacity: 1; }
+.sc-num { font-family: 'Outfit', sans-serif; font-size: 2.8rem; font-weight: 900; background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; line-height: 1; display: block; margin-bottom: .4rem; }
+.sc-lbl { font-size: .8rem; color: var(--muted); font-weight: 500; }
+
+/* ====================================================
+   TIMELINE FEED / TIMELINE POSTS
+==================================================== */
+.feed-filter { display: flex; gap: .6rem; justify-content: center; flex-wrap: wrap; margin-bottom: 2.5rem; }
+.feed-btn { padding: 8px 18px; border-radius: 50px; border: 1.5px solid var(--border); background: var(--glass); color: var(--text2); font-size: .85rem; font-weight: 500; cursor: pointer; transition: var(--tr-f); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.feed-btn:hover, .feed-btn.active { border-color: var(--cyan); color: var(--cyan); background: rgba(0,245,255,.08); }
+[data-theme="light"] .feed-btn:hover, [data-theme="light"] .feed-btn.active { border-color: var(--cyan); color: var(--cyan); background: rgba(91,33,182,.08); }
+
+.feed-search-wrap { max-width: 480px; margin: 0 auto 3.5rem; position: relative; }
+.feed-search { width: 100%; padding: 12px 20px 12px 45px; background: var(--glass); border: 1.5px solid var(--border); border-radius: 30px; color: var(--text); font-family: inherit; font-size: 0.92rem; outline: none; transition: var(--tr-f); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.feed-search:focus { border-color: var(--cyan); box-shadow: var(--glow); }
+.feed-search-wrap i { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 1rem; pointer-events: none; }
+
+.feed-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1.8rem; max-width: 1200px; margin: 0 auto; }
+
+.feed-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; transition: var(--tr); position: relative; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); opacity: 0; transform: translateY(40px); display: flex; flex-direction: column; }
+.feed-card.vis { opacity: 1; transform: translateY(0); }
+.feed-card:hover { transform: translateY(-10px) scale(1.01); border-color: var(--border-h); box-shadow: var(--sh-lg), var(--glow); }
+.feed-card-glow { position: absolute; inset: -2px; border-radius: inherit; background: var(--grad); opacity: 0; z-index: -1; filter: blur(15px); transition: opacity 0.4s; }
+.feed-card:hover .feed-card-glow { opacity: .15; }
+
+.feed-banner { height: 150px; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; background: linear-gradient(135deg, rgba(0,245,255,0.08), rgba(139,92,246,0.08)); }
+.feed-icon { font-size: 3rem; transition: var(--tr); filter: drop-shadow(0 0 15px currentColor); }
+.feed-card:hover .feed-icon { transform: scale(1.15) rotate(-5deg); }
+.feed-badge { position: absolute; top: 12px; right: 12px; padding: 4px 12px; background: rgba(0,0,0,0.6); border: 1px solid rgba(255,255,255,0.2); border-radius: 50px; font-size: 0.68rem; font-family: 'JetBrains Mono', monospace; color: #fff; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.feed-body { padding: 1.6rem; display: flex; flex-direction: column; flex-grow: 1; }
+.feed-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.6rem; letter-spacing: -0.3px; transition: color 0.3s; }
+.feed-card:hover .feed-title { color: var(--cyan); }
+.feed-date { font-size: 0.78rem; font-family: 'JetBrains Mono', monospace; color: var(--muted); margin-bottom: 0.8rem; }
+.feed-desc { font-size: 0.88rem; color: var(--text2); line-height: 1.65; margin-bottom: 1.2rem; flex-grow: 1; }
+
+.feed-team { font-size: 0.78rem; color: var(--muted); margin-bottom: 1rem; font-family: 'JetBrains Mono', monospace; }
+.feed-team i { color: var(--cyan); margin-right: 4px; font-size: 0.75rem; }
+
+.feed-stack { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.2rem; }
+.fs-pill { padding: 4px 10px; background: rgba(0, 245, 255, 0.07); border: 1px solid rgba(0, 245, 255, 0.15); border-radius: 50px; font-size: 0.7rem; font-family: 'JetBrains Mono', monospace; color: var(--cyan); }
+[data-theme="light"] .fs-pill { background: rgba(91, 33, 182, 0.07); border-color: rgba(91, 33, 182, 0.15); color: var(--cyan); }
+
+.feed-footer { display: flex; align-items: center; justify-content: space-between; margin-top: auto; }
+.feed-link { display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 600; color: var(--cyan); padding: 6px 14px; border: 1px solid rgba(0, 245, 255, 0.25); border-radius: 8px; transition: var(--tr-f); }
+.feed-link:hover { background: rgba(0, 245, 255, 0.1); border-color: var(--cyan); transform: translateX(3px); }
+[data-theme="light"] .feed-link { color: var(--cyan); border-color: rgba(91, 33, 182, 0.25); }
+[data-theme="light"] .feed-link:hover { background: rgba(91, 33, 182, 0.1); border-color: var(--cyan); }
+
+.feed-card.hidden { display: none; }
+
+/* ====================================================
+   EXPERIENCE SECTION (TIMELINE LAYOUT)
+==================================================== */
+.exp-wrap { max-width: 820px; margin: 0 auto; position: relative; }
+.exp-wrap::before { content: ''; position: absolute; left: 22px; top: 20px; bottom: 20px; width: 2px; background: linear-gradient(to bottom, var(--cyan), var(--violet), transparent); border-radius: 2px; }
+.exp-item { padding-left: 68px; position: relative; margin-bottom: 2.5rem; opacity: 0; transform: translateX(-30px); transition: opacity 0.6s, transform 0.6s; }
+.exp-item.vis { opacity: 1; transform: translateX(0); }
+.exp-dot { position: absolute; left: 12px; top: 18px; width: 20px; height: 20px; background: var(--grad-btn); border-radius: 50%; border: 3px solid var(--bg); box-shadow: 0 0 0 2px var(--cyan), var(--glow); }
+.exp-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.8rem 2.2rem; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); transition: var(--tr); }
+.exp-card:hover { border-color: var(--border-h); box-shadow: var(--glow); transform: translateX(6px); }
+.exp-hd { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: .8rem; margin-bottom: .4rem; }
+.exp-role { font-size: 1.2rem; font-weight: 700; letter-spacing: -.3px; }
+.exp-period { padding: 3px 13px; background: rgba(0, 245, 255, 0.08); border: 1px solid rgba(0, 245, 255, 0.2); border-radius: 50px; font-size: .75rem; font-family: 'JetBrains Mono', monospace; color: var(--cyan); }
+.exp-co { font-size: .9rem; font-weight: 600; color: var(--violet); margin-bottom: .9rem; }
+.exp-desc { font-size: .9rem; color: var(--text2); line-height: 1.75; margin-bottom: 1.2rem; }
+.exp-bullets { display: flex; flex-direction: column; gap: .6rem; }
+.exp-b { display: flex; align-items: flex-start; gap: 10px; font-size: .87rem; color: var(--text2); }
+.exp-b::before { content: '▸'; color: var(--cyan); flex-shrink: 0; margin-top: 2px; }
+
+/* ====================================================
+   TECHNICAL SKILLS
+==================================================== */
+.skills-wrap { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.3rem; }
+.sg { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.8rem; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); transition: var(--tr); opacity: 0; transform: translateY(30px); }
+.sg.vis { opacity: 1; transform: translateY(0); }
+.sg:hover { border-color: var(--border-h); box-shadow: var(--glow); }
+.sg-hd { display: flex; align-items: center; gap: 12px; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
+.sg-icon { width: 42px; height: 42px; background: var(--grad-btn); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; color: #fff; flex-shrink: 0; }
+.sg-name { font-size: 1rem; font-weight: 700; letter-spacing: -.3px; }
+.sk-list { display: flex; flex-wrap: wrap; gap: .5rem; }
+.sk { padding: 5px 13px; background: var(--glass); border: 1px solid var(--border); border-radius: 8px; font-size: .78rem; font-weight: 500; color: var(--text2); transition: var(--tr-f); cursor: default; font-family: 'JetBrains Mono', monospace; }
+.sk:hover { background: rgba(0, 245, 255, 0.1); border-color: var(--cyan); color: var(--cyan); transform: translateY(-2px); }
+
+/* ====================================================
+   CONTACT
+==================================================== */
+.contact-wrap { max-width: 720px; margin: 0 auto; text-align: center; }
+.contact-desc { font-size: 1.05rem; color: var(--text2); line-height: 1.85; margin-bottom: 2.8rem; }
+.contact-links { display: flex; justify-content: center; gap: 1.2rem; flex-wrap: wrap; margin-bottom: 3rem; }
+.cl-card { display: flex; align-items: center; gap: 11px; padding: 14px 22px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); font-weight: 600; font-size: .9rem; color: var(--text); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); transition: var(--tr); }
+.cl-card:hover { transform: translateY(-4px) scale(1.03); border-color: var(--border-h); box-shadow: var(--glow); color: var(--cyan); }
+.cl-icon { width: 36px; height: 36px; background: var(--grad-btn); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: .95rem; color: #fff; flex-shrink: 0; }
+
+/* Contact Form */
+.contact-form-wrap { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 2.8rem; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); text-align: left; }
+.fg { position: relative; }
+.fg.full { grid-column: 1 / -1; }
+.flabel { display: block; font-size: .82rem; font-weight: 600; color: var(--text2); margin-bottom: .5rem; font-family: 'JetBrains Mono', monospace; }
+.finput, .ftxt { width: 100%; padding: 13px 15px; background: var(--glass); border: 1.5px solid var(--border); border-radius: 12px; color: var(--text); font-family: 'Space Grotesk', sans-serif; font-size: .92rem; transition: var(--tr-f); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); outline: none; resize: none; }
+.finput::placeholder, .ftxt::placeholder { color: var(--muted); }
+.finput:focus, .ftxt:focus { border-color: var(--cyan); box-shadow: 0 0 0 4px rgba(0, 245, 255, 0.1); }
+.ftxt { min-height: 120px; }
+.fgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-bottom: 1.2rem; }
+.fsub { width: 100%; padding: 15px; background: var(--grad-btn); color: #fff; border: none; border-radius: 12px; font-weight: 700; font-size: .95rem; font-family: 'Space Grotesk', sans-serif; cursor: pointer; transition: var(--tr); display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 4px 24px rgba(0, 245, 255, 0.3); }
+.fsub:hover { transform: translateY(-3px); box-shadow: 0 8px 40px rgba(0, 245, 255, 0.5); }
+
+/* Direct Contact Info */
+.contact-info-row { display: flex; justify-content: center; gap: 2.5rem; flex-wrap: wrap; margin-top: 2rem; }
+.ci { display: flex; align-items: center; gap: 10px; font-size: .9rem; color: var(--text2); }
+.ci a { color: var(--text2); transition: color .3s; }
+.ci a:hover { color: var(--cyan); }
+.ci i { color: var(--cyan); font-size: 1rem; width: 18px; }
+
+/* ====================================================
+   FOOTER
+==================================================== */
+footer { border-top: 1px solid var(--border); padding: 2.5rem 5%; text-align: center; position: relative; z-index: 10; }
+.ft-logo { font-family: 'Outfit', sans-serif; font-size: 1.4rem; font-weight: 800; background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; display: inline-block; margin-bottom: .8rem; }
+.ft-links { display: flex; justify-content: center; gap: 1.8rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+.ft-links a { font-size: .85rem; color: var(--muted); transition: color .3s; }
+.ft-links a:hover { color: var(--cyan); }
+.ft-copy { font-size: .8rem; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
+.ft-copy span { background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+/* ====================================================
+   ANIMATIONS & TRANSITIONS
+==================================================== */
+@keyframes fadeup { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadedown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+.reveal { opacity: 0; transform: translateY(40px); transition: opacity .7s, transform .7s; }
+.reveal.vis { opacity: 1; transform: translateY(0); }
+.stag > * { opacity: 0; transform: translateY(28px); transition: opacity .5s, transform .5s; }
+.stag.vis > *:nth-child(1) { opacity: 1; transform: translateY(0); transition-delay: .1s; }
+.stag.vis > *:nth-child(2) { opacity: 1; transform: translateY(0); transition-delay: .15s; }
+.stag.vis > *:nth-child(3) { opacity: 1; transform: translateY(0); transition-delay: .2s; }
+.stag.vis > *:nth-child(4) { opacity: 1; transform: translateY(0); transition-delay: .25s; }
+.stag.vis > *:nth-child(5) { opacity: 1; transform: translateY(0); transition-delay: .3s; }
+.stag.vis > *:nth-child(6) { opacity: 1; transform: translateY(0); transition-delay: .35s; }
+.stag.vis > *:nth-child(7) { opacity: 1; transform: translateY(0); transition-delay: .4s; }
+
+/* Back to Top */
+.btt { position: fixed; bottom: 28px; right: 28px; width: 46px; height: 46px; background: var(--grad-btn); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1rem; cursor: pointer; border: none; z-index: 100; box-shadow: 0 4px 20px rgba(0, 245, 255, 0.4); opacity: 0; transform: translateY(20px) scale(.8); transition: var(--tr-b); pointer-events: none; }
+.btt.vis { opacity: 1; transform: translateY(0) scale(1); pointer-events: all; }
+.btt:hover { transform: translateY(-4px) scale(1.1); box-shadow: 0 8px 40px rgba(0, 245, 255, 0.6); }
+
+/* ====================================================
+   RESPONSIVE DESIGN (PERFECT SCALING)
+==================================================== */
+@media (max-width: 1200px) {
+    .hero-inner { gap: 3rem; }
+}
+@media (max-width: 1024px) {
+    .about-wrap { grid-template-columns: 1fr; gap: 3rem; }
+    .stat-grid { grid-template-columns: repeat(4, 1fr); }
+    .skills-wrap { grid-template-columns: 1fr 1fr; }
+    .hero-inner { flex-direction: column; text-align: center; gap: 3rem; }
+    .hero-left { order: 2; display: flex; flex-direction: column; align-items: center; }
+    .hero-right { order: 1; }
+    .hero-desc, .hero-cta, .hero-meta { max-width: 100%; width: 100%; text-align: center; }
+    .hero-cta { justify-content: center; }
+    .hero-meta { align-items: center; }
+    .float-tag { display: none; }
+    .c-dot, .c-ring { display: none !important; } /* Disable custom cursor on non-laptops */
+}
+@media (max-width: 768px) {
+    section { padding: 80px 5% 60px; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .stat-grid { grid-template-columns: 1fr 1fr; }
+    .skills-wrap { grid-template-columns: 1fr; }
+    .fgrid { grid-template-columns: 1fr; }
+    .contact-form-wrap { padding: 2rem; }
+    .photo-wrap { width: 230px; height: 230px; }
+}
+@media (max-width: 480px) {
+    section { padding: 70px 4% 50px; }
+    .hero-cta { flex-direction: column; align-items: stretch; }
+    .btn { justify-content: center; }
+    .contact-links { flex-direction: column; align-items: stretch; }
+    .cl-card { justify-content: center; }
+    .stat-grid { grid-template-columns: 1fr 1fr; }
+    .contact-info-row { flex-direction: column; align-items: center; gap: 1rem; }
+}
+    </style>
+</head>
+<body>
+<!-- AURORA & BG -->
+<div class="aurora"><div class="blob"></div><div class="blob"></div><div class="blob"></div><div class="blob"></div><div class="blob"></div></div>
+<canvas id="cnv"></canvas>
+<div class="grid-ol"></div>
+
+<!-- CUSTOM CURSOR -->
+<div class="c-dot" id="cDot"></div>
+<div class="c-ring" id="cRing"></div>
+
+<!-- NAVIGATION -->
+<nav id="nav">
+    <a href="#hero" class="logo">
+        <div class="logo-icon"><i class="fas fa-microchip"></i></div>
+        <span class="logo-txt">Iniyan</span>
+    </a>
+    <div class="nav-links">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#timeline-sec" class="nav-link">Timeline & Projects</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#contact" class="nav-link">Contact</a>
+    </div>
+    <div class="nav-r">
+        <button class="theme-btn" id="themeBtn" title="Toggle dark/light mode">
+            <div class="theme-thumb"><i class="fas fa-moon" id="themeIco"></i></div>
+        </button>
+        <button class="hamburger" id="hbg"><span></span><span></span><span></span></button>
+    </div>
+</nav>
+
+<!-- MOBILE NAVIGATION MENU -->
+<div class="mob-menu" id="mobMenu">
+    <a href="#about">About</a>
+    <a href="#timeline-sec">Timeline & Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+        <a href="resume.html" download>
+            <i class="fas fa-download"></i> Download Resume
+        </a>
+</div>
+
+<!-- ===================== HERO ===================== -->
+<section id="hero">
+    <!-- Floating tags -->
+    <div class="float-tag"><i class="fas fa-microchip"></i> ESP32</div>
+    <div class="float-tag"><i class="fab fa-python"></i> Python</div>
+    <div class="float-tag"><i class="fas fa-eye"></i> YOLOv8</div>
+    <div class="float-tag"><i class="fas fa-wifi"></i> MQTT</div>
+
+    <div class="hero-inner">
+        <div class="hero-left">
+            <div class="hero-badge">
+                <div class="stat-dot"></div>
+                Open to Opportunities · EEE @ Saranathan College, Trichy
+            </div>
+            <h1 class="hero-name"><span class="nm">INIYAN P.</span></h1>
+            <div class="hero-tw">
+                <span class="tw-pre">~/</span>
+                <span id="twTxt"></span>
+                <span class="tw-cur"></span>
+            </div>
+            <p class="hero-desc">
+                I build things that <strong>sense, think, and move</strong> — from offline distributed edge AI models
+                to voice and gesture automation systems. Bridging hardware engineering with intelligence.
+            </p>
+            <div class="hero-cta">
+                <a href="#timeline-sec" class="btn btn-p"><i class="fas fa-list-ul"></i> Explore Timeline</a>
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=iniyanpanner@gmail.com" target="_blank" class="btn btn-o"><i class="fas fa-paper-plane"></i> Email Me</a>
+                <a href="https://github.com/Iniyan-philomath" target="_blank" class="btn btn-o"><i class="fab fa-github"></i> GitHub</a>
+            </div>
+            <div class="hero-meta">
+                <div class="hero-meta-item">
+                    <i class="fas fa-envelope"></i>
+                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=iniyanpanner@gmail.com" target="_blank">iniyanpanner@gmail.com</a>
+                </div>
+                <div class="hero-meta-item">
+                    <i class="fas fa-phone"></i>
+                    <a href="tel:+918925204166">+91 8925204166</a>
+                </div>
+                <div class="hero-meta-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Tiruchirappalli, Tamil Nadu, India</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-right">
+            <div class="photo-wrap">
+                <div class="photo-ring"><div class="photo-ring-inner"></div></div>
+                <div class="photo-circle">
+                    <!-- Photo.jpeg copied from desktop -->
+                    <img src="photo.jpg" alt="Iniyan P.">
+                </div>
+                <div class="photo-orbit" title="Hardware"><i class="fas fa-microchip"></i></div>
+                <div class="photo-orbit" title="Software"><i class="fab fa-python"></i></div>
+                <div class="photo-orbit" title="AI / Vision"><i class="fas fa-eye"></i></div>
+            </div>
+            <a href="resume.html" download id="dlResumeBtn" class="dl-resume-btn">
+                <div class="dl-icon"><i class="fas fa-file-arrow-down"></i></div>
+                <div class="dl-text">
+                    <span>My Resume</span>
+                    <span>Download CV</span>
+                </div>
+                <i class="fas fa-download" style="margin-left:4px;opacity:0.8;"></i>
+            </a>
+        </div>
+    </div>
+
+    <div class="scroll-ind">
+        <div class="s-mouse"><div class="s-wheel"></div></div>
+        <span>scroll</span>
+    </div>
+</section>
+
+<!-- ===================== ABOUT ===================== -->
+<section id="about">
+    <div class="s-num">01</div>
+    <div class="s-hd">
+        <div class="s-eye reveal"><i class="fas fa-user-astronaut"></i> Who I Am</div>
+        <h2 class="s-title reveal">About <span>Me</span></h2>
+    </div>
+    <div class="about-wrap">
+        <div class="reveal">
+            <h3 class="about-h3">Engineering hardware that<br><span class="hl">talks to the physical world</span></h3>
+            <p class="about-p">I am a final-year Electrical & Electronics Engineering student at Saranathan College of Engineering, Trichy, maintaining a 9.06 CGPA while engineering embedded systems, IoT solutions, and firmware that solve real-world problems.</p>
+            <p class="about-p">My skill set spans optimized firmware development in C/C++ & Python, TCP/IP network analysis with Wireshark, PCB schematic & layout design, MATLAB/Simulink modelling, SOLIDWORKS 3D CAD & mechanical simulation, semiconductor device physics (NPTEL), IoT protocol stacks (ESP32/Arduino), computer vision & edge AI, and AI/ML fundamentals — certified across NPTEL, MathWorks, Coursera (UCI), Infosys Springboard, and LinkedIn Learning.</p>
+            <p class="about-p">Beyond coursework, I have interned at MVIC Engineering Bengaluru (pressure transducers for Indian Railways), Ignite Innovation Techno Solutions (embedded automation), and completed a C/C++ programming internship — while also presenting research papers at ICAAN 2025 and Anna University symposia, and participating in national workshops on AI in Electrical Engineering.</p>
+            <div class="tag-row">
+                <span class="tag-c"><i class="fas fa-microchip"></i> Embedded Systems</span>
+                <span class="tag-c"><i class="fas fa-wifi"></i> IoT & Networking</span>
+                <span class="tag-c"><i class="fas fa-code"></i> C / C++ & Python</span>
+                <span class="tag-c"><i class="fas fa-eye"></i> Computer Vision</span>
+                <span class="tag-c"><i class="fas fa-brain"></i> AI / ML</span>
+                <span class="tag-c"><i class="fas fa-drafting-compass"></i> CAD & Simulation</span>
+                <span class="tag-c"><i class="fas fa-network-wired"></i> Network Analysis</span>
+                <span class="tag-c"><i class="fas fa-laptop-code"></i> PCB Design</span>
+            </div>
+        </div>
+        <div class="stat-grid stag">
+            <div class="sc"><span class="sc-num" data-target="9.06">0</span><span class="sc-lbl">CGPA</span></div>
+            <div class="sc"><span class="sc-num" data-target="15">0</span><span class="sc-lbl">Built Projects</span></div>
+            <div class="sc"><span class="sc-num" data-target="17">0</span><span class="sc-lbl">Certifications</span></div>
+            <div class="sc"><span class="sc-num" data-target="3">0</span><span class="sc-lbl">Internships</span></div>
+        </div>
+    </div>
+</section>
+<div class="divider"></div>
+
+<!-- ===================== INTERACTIVE TIMELINE FEED ===================== -->
+<section id="timeline-sec">
+    <div class="s-num">02</div>
+    <div class="s-hd">
+        <div class="s-eye reveal"><i class="fas fa-stream"></i> My Stream & Timeline</div>
+        <h2 class="s-title reveal">Timeline & <span>Updates</span></h2>
+        <p class="s-sub reveal">My journey, posts, achievements, and course completions in latest-to-oldest order</p>
+    </div>
+
+    <!-- Filters -->
+    <div class="feed-filter stag">
+        <button class="feed-btn active" data-filter="all">All updates</button>
+        <button class="feed-btn" data-filter="project">Projects</button>
+        <button class="feed-btn" data-filter="award">Awards & Papers</button>
+        <button class="feed-btn" data-filter="internship">Internships</button>
+        <button class="feed-btn" data-filter="cert">Certifications</button>
+        <button class="feed-btn" data-filter="workshop">Workshops</button>
+    </div>
+
+    <!-- Feed Grid -->
+    <div class="feed-grid" id="feedGrid">
+        <!-- Post 0: Tech-Know-Logic Event Lead -->
+        <div class="feed-card" data-cat="award">
+            <div class="feed-card-glow"></div>
+            <div class="feed-banner" style="background:linear-gradient(135deg,rgba(245,158,11,.18),rgba(239,68,68,.12));">
+                <i class="fas fa-star feed-icon" style="color:#f59e0b;"></i>
+                <span class="feed-badge">Event Lead</span>
+            </div>
+            <div class="feed-body">
+                <div class="feed-date">Latest · Sparkfest 2K26</div>
+                <h3 class="feed-title">⚡ Event Lead — Tech-Know-Logic @ Sparkfest 2K26</h3>
+                <p class="feed-desc">Successfully planned, organized, and executed <strong>Tech-Know-Logic</strong> — a large-scale technical deduction & problem-solving event at Sparkfest 2K26, hosted by the Department of Electrical & Electronics Engineering, Saranathan College of Engineering. Managed <strong>184 participants across 76 teams</strong> (85 internal + 99 external students). Led full on-ground coordination, crowd management, and flawless execution from the ground up.</p>
+                <div class="feed-team"><i class="fas fa-users"></i> Core Team: Mukundan Narayanan, Prasanna S, Hari Krishnan A, Sruthi Varadharajan</div>
+                <div class="feed-stack">
+                    <span class="fs-pill">Event Management</span><span class="fs-pill">184 Participants</span><span class="fs-pill">76 Teams</span><span class="fs-pill">EEE Dept</span><span class="fs-pill">Leadership</span><span class="fs-pill">Saranathan College</span>
+                </div>
+                <div class="feed-footer">
+                    <a href="https://www.linkedin.com/in/iniyan-p-61a2a9291" target="_blank" class="feed-link">LinkedIn Post <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Post 1: Pi Vision -->
+        <div class="feed-card" data-cat="project">
+            <div class="feed-card-glow"></div>
+            <div class="feed-banner" style="background:linear-gradient(135deg,rgba(0,245,255,.15),rgba(139,92,246,.1));">
+                <i class="fas fa-eye feed-icon" style="color:#00f5ff;"></i>
+                <span class="feed-badge">Project</span>
+            </div>
+            <div class="feed-body">
+                <div class="feed-date">2026</div>
+                <h3 class="feed-title">🤖 Distributed AI Vision System with Raspberry Pi 4 & YOLOv8</h3>
+                <p class="feed-desc">Built an offline, real-time object detection system. Pi 4B captures live frames via USB webcam and streams them over WiFi to a laptop. Laptop runs YOLOv8 inference and sends bounding boxes + scores back. Low latency local network operation.</p>
+                <div class="feed-team"><i class="fas fa-users"></i> w/ Mukundan Narayanan, Hari Krishnan A, Salai Kameswaran S</div>
+                <div class="feed-stack">
+                    <span class="fs-pill">Raspberry Pi 4B</span><span class="fs-pill">YOLOv8</span><span class="fs-pill">OpenCV</span><span class="fs-pill">Python</span><span class="fs-pill">Socket Programming</span>
+                </div>
+                <div class="feed-footer">
+                    <a href="https://github.com/Iniyan-philomath" target="_blank" class="feed-link">View Details <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Post 2: Ignite Intern Automation -->
+        <div class="feed-card" data-cat="internship project">
+            <div class="feed-card-glow"></div>
+            <div class="feed-banner" style="background:linear-gradient(135deg,rgba(139,92,246,.15),rgba(16,185,129,.1));">
+                <i class="fas fa-microphone-alt feed-icon" style="color:#8b5cf6;"></i>
+                <span class="feed-badge">Internship</span>
+            </div>
+            <div class="feed-body">
+                <div class="feed-date">Summer 2026</div>
+                <h3 class="feed-title">Voice & Vision-Controlled Automation System</h3>
+                <p class="feed-desc">Developed at Ignite Innovation Techno Solutions. Integrates OpenCV for day/night ambient feed detection and Google Speech-to-Text API for manual overrides, running multi-threaded background loops on Raspberry Pi 4B.</p>
+                <div class="feed-team"><i class="fas fa-users"></i> w/ Salai Kameswaran S, Mukundan Narayanan L, Hari Krishnan A</div>
+                <div class="feed-stack">
+                    <span class="fs-pill">Raspberry Pi 4</span><span class="fs-pill">OpenCV</span><span class="fs-pill">Google STT</span><span class="fs-pill">Python</span><span class="fs-pill">GPIO Actuation</span>
+                </div>
+                <div class="feed-footer">
+                    <a href="https://github.com/Iniyan-philomath" target="_blank" class="feed-link">View Details <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Post 3: Secure RFID Smart Home -->
+        <div class="feed-card" data-cat="project">
+            <div class="feed-card-glow"></div>
+            <div class="feed-banner" style="background:linear-gradient(135deg,rgba(16,185,129,.15),rgba(0,245,255,.08));">
+                <i class="fas fa-id-card feed-icon" style="color:#10b981;"></i>
+                <span class="feed-badge">Project</span>
+            </div>
+            <div class="feed-body">
+                <div class="feed-date">2026</div>
+                <h3 class="feed-title">🔐 Secure RFID-Based Smart Home Automation</h3>
+                <p class="feed-desc">Authentication system using RC522 reader and Raspberry Pi. Validates keycards and sends TCP packets over Wi-Fi to ESP8266 node to enable/disable automated features like smart lighting (IR LDR) and auto-fan (DHT11).</p>
+                <div class="feed-team"><i class="fas fa-users"></i> w/ Salai Kameswaran S, Mukundan Narayanan, Hari Krishnan A</div>
+                <div class="feed-stack">
+                    <span class="fs-pill">Raspberry Pi</span><span class="fs-pill">ESP8266</span><span class="fs-pill">RFID RC522</span><span class="fs-pill">TCP Sockets</span><span class="fs-pill">WiFi</span>
+                </div>
+                <div class="feed-footer">
+                    <a href="https://github.com/Iniyan-philomath" target="_blank" class="feed-link">View Details <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Post 4: Joined Ignite -->
+        <div class="feed-card" data-cat="internship">
+            <div class="feed-card-glow"></div>
+            <div class="feed-banner" style="background:linear-gradient(135deg,rgba(0,245,255,.08),rgba(139,92,246,.08));">
+                <i class="fas fa-door-open feed-icon" style="color:#00f5ff;"></i>
+                <span class="feed-badge">Internship</span>
+            </div>
+            <div class="feed-body">
+                <div class="feed-date">2026</div>
+                <h3 class="feed-title">Internship at Ignite Innovation Techno Solutions</h3>
+                <p class="feed-desc">Joined Ignite Innovation Techno Solutions as an Embedded Intern. Focused on staying curious, building products, and bridging hardware with software.</p>
+                <div class="feed-stack">
+                    <span class="fs-pill">Embedded Systems</span><span class="fs-pill">IoT</span><span class="fs-pill">Real-World Workflows</span>
+                </div>
+                <div class="feed-footer">
+                    <a href="#experience" class="feed-link">View Experience <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Post 5: Furonix Award -->
+        <div class="feed-card" data-cat="award">
+            <div class="feed-card-glow"></div>
+            <div class="feed-banner" style="background:linear-gradient(135deg,rgba(245,158,11,.15),rgba(244,114,182,.1));">
+                <i class="fas fa-trophy feed-icon" style="color:#f59e0b;"></i>
+                <span class="feed-badge">Award</span>
+            </div>
+            <div class="feed-body">
+                <div class="feed-date">KAIRO 2026</div>
+                <h3 class="feed-title">🏆 2nd Prize at FURONIX — PSG College of Technology</h3>
+                <p class="feed-desc">Won 2nd prize in the Technical Paper Presentation event at PSG Tech. Presented on Embedded Systems & IoT applications, defending hardware designs in front of an expert jury. Secured cash award of ₹1500.</p>
+                <div class="feed-team"><i class="fas fa-users"></i> w/ Mukundan Narayanan, Salai Kameswaran S, Hari Krishnan A</div>
+                <div class="feed-stack">
+                    <span class="fs-pill">IoT</span><span class="fs-pill">Embedded Systems</span><span class="fs-pill">Research Presentation</span>
+                </div>
+                <div class="feed-footer">
+                    <span class="feed-link">PSG Tech, Coimbatore</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Post 6: Mechnotron 2K26 Award -->
+        <div class="feed-card" data-cat="award project">
+            <div class="feed-card-glow"></div>
+            <div class="feed-banner" style="background:linear-gradient(135deg,rgba(239,68,68,.15),rgba(245,158,11,.1));">
+                <i class="fas fa-award feed-icon" style="color:#ef4444;"></i>
+                <span class="feed-badge">Award</span>
+            </div>
+            <div class="feed-body">
+                <div class="feed-date">MECHNOTRON 2K26</div>
+                <h3 class="feed-title">🏆 1st Place at Electronic Conquest — CIT</h3>
+                <p class="feed-desc">Won 1st Place at Coimbatore Institute of Technology. Round 1: MATLAB simulation challenge. Round 2: Designed, coded, and assembled a working Smart Blind Stick obstacle detector from scratch in 20 minutes.</p>
+                <div class="feed-team"><i class="fas fa-users"></i> w/ Salai Kameswaran S, Hari Krishnan A, Mukundan Narayanan</div>
+                <div class="feed-stack">
+                    <span class="fs-pill">Arduino</span><span class="fs-pill">MATLAB</span><span class="fs-pill">Sensors Integration</span><span class="fs-pill">Circuit Assembly</span>
+                </div>
+                <div class="feed-footer">
+                    <span class="feed-link">CIT, Coimbatore</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Post 7: Snake on Silicon -->
+        <div class="feed-card" data-cat="workshop">
+            <div class="feed-card-glow"></div>
+            <div class="feed-banner" style="background:linear-gradient(135deg,rgba(16,185,129,.15),rgba(139,92,246,.1));">
+                <i class="fas fa-gamepad feed-icon" style="color:#10b981;"></i>
+                <span class="feed-badge">Workshop</span>
+            </div>
+            <div class="feed-body">
+                <div class="feed-date">PROBE 2026</div>
+                <h3 class="feed-title">🐍 Snake on Silicon — FPGA Game Design</h3>
+                <p class="feed-desc">Attended Qualcomm-sponsored workshop at NIT Trichy. Built game logic mapped directly onto silicon hardware. Learned digital design, parallel execution, timing, and Python-driven logic simulation.</p>
+                <div class="feed-team"><i class="fas fa-users"></i> w/ Mukundan Narayanan, Hari Krishnan A</div>
+                <div class="feed-stack">
+                    <span class="fs-pill">FPGA</span><span class="fs-pill">VLSI Flow</span><span class="fs-pill">Python Simulation</span><span class="fs-pill">Qualcomm Sponsored</span>
+                </div>
+                <div class="feed-footer">
+                    <span class="feed-link">NIT Trichy</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Post 8: VOAGER demo -->
+        <div class="feed-card" data-cat="project robotics">
+            <div class="feed-card-glow"></div>
+            <div class="feed-banner" style="background:linear-gradient(135deg,rgba(0,245,255,.15),rgba(244,114,182,.1));">
+                <i class="fas fa-hand-pointer feed-icon" style="color:#00f5ff;"></i>
+                <span class="feed-badge">Project</span>
+            </div>
+            <div class="feed-body">
+                <div class="feed-date">2026</div>
+                <h3 class="feed-title">👋 VOAGER — Gesture Controlled Robot Demo</h3>
+                <p class="feed-desc">Built a hand-gesture recognition system using OpenCV. Camera captures hand coordinates, translates them to motion vectors, and transmits them to actuate the robotic chassis in real time.</p>
+                <div class="feed-stack">
+                    <span class="fs-pill">OpenCV</span><span class="fs-pill">Computer Vision</span><span class="fs-pill">Robotics</span><span class="fs-pill">Python</span>
+                </div>
+                <div class="feed-footer">
+                    <a href="https://github.com/Iniyan-philomath" target="_blank" class="feed-link">View Details <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Post 9: VOAGER workshop moments -->
+        <div class="feed-card" data-cat="workshop">
+            <div class="feed-card-glow"></div>
+            <div class="feed-banner" style="background:linear-gradient(135deg,rgba(139,92,246,.08),rgba(245,158,11,.08));">
+                <i class="fas fa-camera feed-icon" style="color:#8b5cf6;"></i>
+                <span class="feed-badge">Workshop</span>
+            </div>
+            <div class="feed-body">
+                <div class="feed-date">PROBE 2026</div>
+                <h3 class="feed-title">VOAGER — Practical Robotics Integration</h3>
+                <p class="feed-desc">Designed a voice and gesture controlled robot at NIT Trichy workshop sponsored by Qualcomm. Gained hands-on experience in hardware-software integration, wiring grids, and custom actuators.</p>
+                <div class="feed-stack">
+                    <span class="fs-pill">Embedded Hardware</span><span class="fs-pill">Qualcomm</span><span class="fs-pill">NIT Trichy</span>
+                </div>
+                <div class="feed-footer">
+                    <span class="feed-link">NIT Trichy</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Post 10: VOAGER Voice & Gesture -->
+        <div class="feed-card" data-cat="workshop">
+            <div class="feed-card-glow"></div>
+            <div class="feed-banner" style="background:linear-gradient(135deg,rgba(139,92,246,.15),rgba(244,114,182,.1));">
+                <i class="fas fa-headset feed-icon" style="color:#8b5cf6;"></i>
+                <span class="feed-badge">Workshop</span>
+            </div>
+            <div class="feed-body">
+                <div class="feed-date">PROBE 2026</div>
+                <h3 class="feed-title">VOAGER Voice & Gesture Controlled Robot</h3>
+                <p class="feed-desc">Explored voice processing, gesture recognition models, sensor interfacing, and system-level architectures during this intensive robotics design program at NIT Trichy.</p>
+                <div class="feed-team"><i class="fas fa-users"></i> w/ Mukundan Narayanan, Hari Krishnan A</div>
+                <div class="feed-stack">
+                    <span class="fs-pill">Robotics Integration</span><span class="fs-pill">Sensors</span><span class="fs-pill">Qualcomm</span>
+                </div>
+                <div class="feed-footer">
+                    <span class="feed-link">NIT Trichy</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Post 11: SoC Physical Implementation -->
+        <div class="feed-card" data-cat="workshop">
+            <div class="feed-card-glow"></div>
+            <div class="feed-banner" style="background:linear-gradient(135deg,rgba(16,185,129,.15),rgba(0,245,255,.08));">
+                <i class="fas fa-project-diagram feed-icon" style="color:#10b981;"></i>
+                <span class="feed-badge">Workshop</span>
+            </div>
+            <div class="feed-body">
+                <div class="feed-date">PROBE 2026</div>
+                <h3 class="feed-title">SoC Physical Implementation — VLSI Flow</h3>
+                <p class="feed-desc">Qualcomm-supported workshop covering floorplanning, placement, routing, and timing closure. Understand chip layout principles and semiconductor physical architecture.</p>
+                <div class="feed-team"><i class="fas fa-users"></i> w/ Mukundan Narayanan, Hari Krishnan A</div>
+                <div class="feed-stack">
+                    <span class="fs-pill">SoC Design</span><span class="fs-pill">Floorplanning</span><span class="fs-pill">Semiconductor</span><span class="fs-pill">Qualcomm Mentorship</span>
+                </div>
+                <div class="feed-footer">
+                    <span class="feed-link">NIT Trichy</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Post 12: NPTEL Microelectronics -->
+        <div class="feed-card" data-cat="cert">
+            <div class="feed-card-glow"></div>
+            <div class="feed-banner" style="background:linear-gradient(135deg,rgba(0,245,255,.08),rgba(139,92,246,.08));">
+                <i class="fas fa-server feed-icon" style="color:#00f5ff;"></i>
+                <span class="feed-badge">Certification</span>
+            </div>
+            <div class="feed-body">
+                <div class="feed-date">Jul – Oct 2025</div>
+                <h3 class="feed-title">Microelectronics: Devices to Circuits</h3>
+                <p class="feed-desc">Completed NPTEL certification course. Sharpened understanding of semiconductor device physics, PN junctions, MOSFETs, BJT operation, amplifiers, and circuit-level applications. Final Score: 72.</p>
+                <div class="feed-stack">
+                    <span class="fs-pill">NPTEL</span><span class="fs-pill">Microelectronics</span><span class="fs-pill">Semiconductor Physics</span>
+                </div>
+                <div class="feed-footer">
+                    <span class="feed-link">IIT Course</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Post 13: MathWorks Statistics Onramp -->
+        <div class="feed-card" data-cat="cert">
+            <div class="feed-card-glow"></div>
+            <div class="feed-banner" style="background:linear-gradient(135deg,rgba(16,185,129,.15),rgba(0,245,255,.08));">
+                <i class="fas fa-calculator feed-icon" style="color:#10b981;"></i>
+                <span class="feed-badge">Certification</span>
+            </div>
+            <div class="feed-body">
+                <div class="feed-date">2025</div>
+                <h3 class="feed-title">Statistics Onramp — MathWorks</h3>
+                <p class="feed-desc">Completed 100% of modules. Explored probability, distributions, hypothesis testing, and data visualization. Learned to apply statistical methods for hardware testing and data-driven engineering.</p>
+                <div class="feed-stack">
+                    <span class="fs-pill">MATLAB</span><span class="fs-pill">MathWorks</span><span class="fs-pill">Statistics</span>
+                </div>
+                <div class="feed-footer">
+                    <span class="feed-link">MathWorks Academy</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Post 14: Cloud Computing Simplilearn -->
+        <div class="feed-card" data-cat="cert">
+            <div class="feed-card-glow"></div>
+            <div class="feed-banner" style="background:linear-gradient(135deg,rgba(139,92,246,.08),rgba(244,114,182,.08));">
+                <i class="fas fa-cloud-upload-alt feed-icon" style="color:#8b5cf6;"></i>
+                <span class="feed-badge">Certification</span>
+            </div>
+            <div class="feed-body">
+                <div class="feed-date">2025</div>
+                <h3 class="feed-title">Introduction to Cloud Computing</h3>
+                <p class="feed-desc">Completed Simplilearn SkillUp course. Understood cloud models, architectures, and strategies to scale systems and build distributed applications.</p>
+                <div class="feed-stack">
+                    <span class="fs-pill">Cloud Models</span><span class="fs-pill">Simplilearn</span><span class="fs-pill">Infrastructure</span>
+                </div>
+                <div class="feed-footer">
+                    <span class="feed-link">Simplilearn SkillUp</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Post 15: Cognifyz Internship -->
+        <div class="feed-card" data-cat="internship">
+            <div class="feed-card-glow"></div>
+            <div class="feed-banner" style="background:linear-gradient(135deg,rgba(0,245,255,.08),rgba(139,92,246,.08));">
+                <i class="fas fa-terminal feed-icon" style="color:#00f5ff;"></i>
+                <span class="feed-badge">Internship</span>
+            </div>
+            <div class="feed-body">
+                <div class="feed-date">Aug – Sep 2025</div>
+                <h3 class="feed-title">C/C++ Programming Internship</h3>
+                <p class="feed-desc">Delivered optimized C/C++ builds for Cognifyz. Dealt with real-time algorithm setups, pointers management, memory tuning, and OOP-based hardware interfaces.</p>
+                <div class="feed-stack">
+                    <span class="fs-pill">C++</span><span class="fs-pill">Cognifyz</span><span class="fs-pill">Algorithms</span><span class="fs-pill">Memory Profiling</span>
+                </div>
+                <div class="feed-footer">
+                    <span class="feed-link">Completed</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Post 16: Wireshark Network Analysis -->
+        <div class="feed-card" data-cat="cert">
+            <div class="feed-card-glow"></div>
+            <div class="feed-banner" style="background:linear-gradient(135deg,rgba(16,185,129,.15),rgba(0,245,255,.08));">
+                <i class="fas fa-network-wired feed-icon" style="color:#10b981;"></i>
+                <span class="feed-badge">Certification</span>
+            </div>
+            <div class="feed-body">
+                <div class="feed-date">2025</div>
+                <h3 class="feed-title">Network Analysis with Wireshark</h3>
+                <p class="feed-desc">Completed packet analysis projects on Coursera. Explored TCP/IP packet captures, network handshake anomalies, protocol layers debugging, and socket diagnostics.</p>
+                <div class="feed-stack">
+                    <span class="fs-pill">Wireshark</span><span class="fs-pill">TCP/IP</span><span class="fs-pill">Network Diagnostics</span><span class="fs-pill">Coursera</span>
+                </div>
+                <div class="feed-footer">
+                    <span class="feed-link">Coursera Project</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Post 17: IoT & Embedded UCI -->
+        <div class="feed-card" data-cat="cert">
+            <div class="feed-card-glow"></div>
+            <div class="feed-banner" style="background:linear-gradient(135deg,rgba(139,92,246,.08),rgba(244,114,182,.08));">
+                <i class="fas fa-cube feed-icon" style="color:#8b5cf6;"></i>
+                <span class="feed-badge">Certification</span>
+            </div>
+            <div class="feed-body">
+                <div class="feed-date">2025</div>
+                <h3 class="feed-title">Introduction to IoT & Embedded Systems</h3>
+                <p class="feed-desc">University of California, Irvine course via Coursera. Broadened understanding of sensors integration, actuators, ESP32/Arduino, networking layers, and embedded systems trade-offs.</p>
+                <div class="feed-stack">
+                    <span class="fs-pill">UCI</span><span class="fs-pill">ESP32</span><span class="fs-pill">Embedded C</span><span class="fs-pill">IoT Protocol Basics</span>
+                </div>
+                <div class="feed-footer">
+                    <span class="feed-link">UCI Coursera</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Post 18: Stirling Engine SolidWorks -->
+        <div class="feed-card" data-cat="project">
+            <div class="feed-card-glow"></div>
+            <div class="feed-banner" style="background:linear-gradient(135deg,rgba(245,158,11,.15),rgba(244,114,182,.1));">
+                <i class="fas fa-cogs feed-icon" style="color:#f59e0b;"></i>
+                <span class="feed-badge">Mechanical CAD</span>
+            </div>
+            <div class="feed-body">
+                <div class="feed-date">2025</div>
+                <h3 class="feed-title">Stirling Engine Assembly in SolidWorks</h3>
+                <p class="feed-desc">Modelled a full Stirling Engine assembly in SOLIDWORKS. Sketched each tiny component (flywheels, screws, pistons, cylinders) and simulated mechanical motion constraints.</p>
+                <div class="feed-stack">
+                    <span class="fs-pill">SOLIDWORKS</span><span class="fs-pill">3D Assembly</span><span class="fs-pill">CAD Modelling</span>
+                </div>
+                <div class="feed-footer">
+                    <span class="feed-link">LinkedIn Learning</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Post 19: Infosys Springboard Electronics -->
+        <div class="feed-card" data-cat="cert">
+            <div class="feed-card-glow"></div>
+            <div class="feed-banner" style="background:linear-gradient(135deg,rgba(0,245,255,.08),rgba(139,92,246,.08));">
+                <i class="fas fa-bolt feed-icon" style="color:#00f5ff;"></i>
+                <span class="feed-badge">Certification</span>
+            </div>
+            <div class="feed-body">
+                <div class="feed-date">2025</div>
+                <h3 class="feed-title">Electronics & PCB Design Basics</h3>
+                <p class="feed-desc">Completed Infosys Springboard course. Deepened understanding of circuit analysis, analog components, digital electronics layout, and PCB schematic routing concepts.</p>
+                <div class="feed-stack">
+                    <span class="fs-pill">Infosys Springboard</span><span class="fs-pill">PCB Layout</span><span class="fs-pill">Circuits Design</span>
+                </div>
+                <div class="feed-footer">
+                    <span class="feed-link">Infosys</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Post 20: Crankshaft Piston Solidworks -->
+        <div class="feed-card" data-cat="project">
+            <div class="feed-card-glow"></div>
+            <div class="feed-banner" style="background:linear-gradient(135deg,rgba(16,185,129,.15),rgba(0,245,255,.08));">
+                <i class="fas fa-dharmachakra feed-icon" style="color:#10b981;"></i>
+                <span class="feed-badge">Project</span>
+            </div>
+            <div class="feed-body">
+                <div class="feed-date">2025</div>
+                <h3 class="feed-title">Crankshaft & Piston SolidWorks Project</h3>
+                <p class="feed-desc">Modelled crankshaft with associated pistons for IC engine using SOLIDWORKS. Simulated concentric, coincident mates, and mechanical joints.</p>
+                <div class="feed-stack">
+                    <span class="fs-pill">SOLIDWORKS</span><span class="fs-pill">Mechanical Design</span>
+                </div>
+                <div class="feed-footer">
+                    <span class="feed-link">Completed</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Post 21: SOLIDWORKS 2022 Essential Training -->
+        <div class="feed-card" data-cat="cert">
+            <div class="feed-card-glow"></div>
+            <div class="feed-banner" style="background:linear-gradient(135deg,rgba(139,92,246,.08),rgba(244,114,182,.08));">
+                <i class="fas fa-cube feed-icon" style="color:#8b5cf6;"></i>
+                <span class="feed-badge">Certification</span>
+            </div>
+            <div class="feed-body">
+                <div class="feed-date">2025</div>
+                <h3 class="feed-title">SOLIDWORKS 2022 Essential Training</h3>
+                <p class="feed-desc">LinkedIn Learning course covering 3D modeling, layout drafts, material definitions, and mechanical simulation matrices.</p>
+                <div class="feed-stack">
+                    <span class="fs-pill">SOLIDWORKS</span><span class="fs-pill">LinkedIn Learning</span><span class="fs-pill">3D CAD</span>
+                </div>
+                <div class="feed-footer">
+                    <span class="feed-link">LinkedIn Learning</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Post 22: SOLIDWORKS Stirling Engine -->
+        <div class="feed-card" data-cat="cert">
+            <div class="feed-card-glow"></div>
+            <div class="feed-banner" style="background:linear-gradient(135deg,rgba(0,245,255,.08),rgba(139,92,246,.08));">
+                <i class="fas fa-drafting-compass feed-icon" style="color:#00f5ff;"></i>
+                <span class="feed-badge">Certification</span>
+            </div>
+            <div class="feed-body">
+                <div class="feed-date">2025</div>
+                <h3 class="feed-title">SOLIDWORKS: Designing a Stirling Engine</h3>
+                <p class="feed-desc">Advanced LinkedIn Learning course. Focused on mechanical design, mating complex structures, thermal displacement representations, and movement animation.</p>
+                <div class="feed-stack">
+                    <span class="fs-pill">SOLIDWORKS</span><span class="fs-pill">Stirling Engine</span><span class="fs-pill">Simulation</span>
+                </div>
+                <div class="feed-footer">
+                    <span class="feed-link">LinkedIn Learning</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Post 23: Research Paper ICAAN 2025 -->
+        <div class="feed-card" data-cat="award">
+            <div class="feed-card-glow"></div>
+            <div class="feed-banner" style="background:linear-gradient(135deg,rgba(245,158,11,.15),rgba(244,114,182,.1));">
+                <i class="fas fa-file-pdf feed-icon" style="color:#f59e0b;"></i>
+                <span class="feed-badge">Conference Paper</span>
+            </div>
+            <div class="feed-body">
+                <div class="feed-date">ICAAN 2025</div>
+                <h3 class="feed-title">Research Presentation — Magnetic Levitation</h3>
+                <p class="feed-desc">Presented research paper: "Innovative Aircraft Deceleration Using Magnetic Levitation for Safe Landing" at the International Conference on Advances in Aerospace and Navigation Systems (ICAAN 2025).</p>
+                <div class="feed-team"><i class="fas fa-users"></i> w/ Mukundan Narayanan</div>
+                <div class="feed-stack">
+                    <span class="fs-pill">Aerospace</span><span class="fs-pill">Magnetic Levitation</span><span class="fs-pill">Research Paper</span>
+                </div>
+                <div class="feed-footer">
+                    <span class="feed-link">Saranathan College</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Post 24: AVESHA'25 Anna University -->
+        <div class="feed-card" data-cat="award">
+            <div class="feed-card-glow"></div>
+            <div class="feed-banner" style="background:linear-gradient(135deg,rgba(239,68,68,.15),rgba(245,158,11,.1));">
+                <i class="fas fa-image feed-icon" style="color:#ef4444;"></i>
+                <span class="feed-badge">Symposium</span>
+            </div>
+            <div class="feed-body">
+                <div class="feed-date">AVESHA'25</div>
+                <h3 class="feed-title">Wildlife Monitoring Using ML & Thermal Imaging</h3>
+                <p class="feed-desc">Presented paper on ML-driven wildlife tracking at AVESHA'25, Anna University BIT Campus, Anna University, Trichy.</p>
+                <div class="feed-stack">
+                    <span class="fs-pill">Machine Learning</span><span class="fs-pill">Thermal Imaging</span><span class="fs-pill">Paper Presentation</span>
+                </div>
+                <div class="feed-footer">
+                    <span class="feed-link">Anna Univ BIT Campus</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Post 25: AI Advances Electrical Eng Workshop -->
+        <div class="feed-card" data-cat="workshop">
+            <div class="feed-card-glow"></div>
+            <div class="feed-banner" style="background:linear-gradient(135deg,rgba(16,185,129,.15),rgba(139,92,246,.1));">
+                <i class="fas fa-chart-network feed-icon" style="color:#10b981;"></i>
+                <span class="feed-badge">Workshop</span>
+            </div>
+            <div class="feed-body">
+                <div class="feed-date">August 2025</div>
+                <h3 class="feed-title">AI-Driven Advances in Electrical Engineering</h3>
+                <p class="feed-desc">All India Workshop held by Institution of Engineers at Saranathan College of Engineering. Explored neural nets and machine learning perspectives in power grids and systems automation.</p>
+                <div class="feed-stack">
+                    <span class="fs-pill">Artificial Intelligence</span><span class="fs-pill">Electrical Engineering</span><span class="fs-pill">IEI</span>
+                </div>
+                <div class="feed-footer">
+                    <span class="feed-link">Saranathan College</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Post 26: MathWorks Simulink Onramp -->
+        <div class="feed-card" data-cat="cert">
+            <div class="feed-card-glow"></div>
+            <div class="feed-banner" style="background:linear-gradient(135deg,rgba(0,245,255,.08),rgba(139,92,246,.08));">
+                <i class="fas fa-bezier-curve feed-icon" style="color:#00f5ff;"></i>
+                <span class="feed-badge">Certification</span>
+            </div>
+            <div class="feed-body">
+                <div class="feed-date">August 2025</div>
+                <h3 class="feed-title">Simulink Onramp — MathWorks</h3>
+                <p class="feed-desc">Learned block diagram modeling, transient analysis simulations, feedback loops, and algorithms execution using MathWorks Simulink engine.</p>
+                <div class="feed-stack">
+                    <span class="fs-pill">Simulink</span><span class="fs-pill">MathWorks</span><span class="fs-pill">Dynamic Systems</span>
+                </div>
+                <div class="feed-footer">
+                    <span class="feed-link">MathWorks Academy</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Post 27: Infosys Springboard AI -->
+        <div class="feed-card" data-cat="cert">
+            <div class="feed-card-glow"></div>
+            <div class="feed-banner" style="background:linear-gradient(135deg,rgba(16,185,129,.15),rgba(0,245,255,.08));">
+                <i class="fas fa-brain feed-icon" style="color:#10b981;"></i>
+                <span class="feed-badge">Certification</span>
+            </div>
+            <div class="feed-body">
+                <div class="feed-date">2025</div>
+                <h3 class="feed-title">Artificial Intelligence for All</h3>
+                <p class="feed-desc">Completed Infosys Springboard AI program. Explored basics of deep learning, machine learning, and AI ethics/use-cases.</p>
+                <div class="feed-stack">
+                    <span class="fs-pill">Infosys</span><span class="fs-pill">AI Fundamentals</span>
+                </div>
+                <div class="feed-footer">
+                    <span class="feed-link">Infosys Springboard</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Post 28: MathWorks MATLAB Onramp -->
+        <div class="feed-card" data-cat="cert">
+            <div class="feed-card-glow"></div>
+            <div class="feed-banner" style="background:linear-gradient(135deg,rgba(139,92,246,.08),rgba(244,114,182,.08));">
+                <i class="fas fa-laptop feed-icon" style="color:#8b5cf6;"></i>
+                <span class="feed-badge">Certification</span>
+            </div>
+            <div class="feed-body">
+                <div class="feed-date">2025</div>
+                <h3 class="feed-title">MATLAB Onramp — MathWorks</h3>
+                <p class="feed-desc">Completed 100% of course starting from zero experience. Covered vector matrices, scripting, equations plotting, and analytical models computation.</p>
+                <div class="feed-stack">
+                    <span class="fs-pill">MATLAB</span><span class="fs-pill">MathWorks</span><span class="fs-pill">Matrix Operations</span>
+                </div>
+                <div class="feed-footer">
+                    <span class="feed-link">MathWorks Academy</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Post 29: MVIC Internship -->
+        <div class="feed-card" data-cat="internship">
+            <div class="feed-card-glow"></div>
+            <div class="feed-banner" style="background:linear-gradient(135deg,rgba(0,245,255,.08),rgba(139,92,246,.08));">
+                <i class="fas fa-subway feed-icon" style="color:#00f5ff;"></i>
+                <span class="feed-badge">Internship</span>
+            </div>
+            <div class="feed-body">
+                <div class="feed-date">Jun – Jul 2025</div>
+                <h3 class="feed-title">MVIC Engineering Pvt Ltd, Bengaluru</h3>
+                <p class="feed-desc">2-month internship working on assembly and testing of pressure transducers for Indian Railways. Learned hardware testing, diagnostics matrices, and transducer OEMs specifications.</p>
+                <div class="feed-stack">
+                    <span class="fs-pill">Transducers</span><span class="fs-pill">Indian Railways</span><span class="fs-pill">Product Testing</span><span class="fs-pill">OEMs</span>
+                </div>
+                <div class="feed-footer">
+                    <span class="feed-link">Bengaluru</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Post 31: CIT Mechnotron 2K25 paper presentation -->
+        <div class="feed-card" data-cat="workshop award">
+            <div class="feed-card-glow"></div>
+            <div class="feed-banner" style="background:linear-gradient(135deg,rgba(245,158,11,.15),rgba(244,114,182,.1));">
+                <i class="fas fa-microphone feed-icon" style="color:#f59e0b;"></i>
+                <span class="feed-badge">Symposium</span>
+            </div>
+            <div class="feed-body">
+                <div class="feed-date">21 March 2025</div>
+                <h3 class="feed-title">Paper Presentation — MECHNOTRON 2K25</h3>
+                <p class="feed-desc">Participated in the Paper Presentation at MECHNOTRON 2K25, a national-level technical symposium hosted by Coimbatore Institute of Technology.</p>
+                <div class="feed-stack">
+                    <span class="fs-pill">CIT Coimbatore</span><span class="fs-pill">Paper Presentation</span>
+                </div>
+                <div class="feed-footer">
+                    <span class="feed-link">CIT Coimbatore</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Post 32: TI Pragyan 2K25 Power Systems -->
+        <div class="feed-card" data-cat="workshop">
+            <div class="feed-card-glow"></div>
+            <div class="feed-banner" style="background:linear-gradient(135deg,rgba(239,68,68,.15),rgba(245,158,11,.1));">
+                <i class="fas fa-charging-station feed-icon" style="color:#ef4444;"></i>
+                <span class="feed-badge">Workshop</span>
+            </div>
+            <div class="feed-body">
+                <div class="feed-date">23 Feb 2025</div>
+                <h3 class="feed-title">Opportunities and Challenges in Power Systems</h3>
+                <p class="feed-desc">Workshop conducted by Texas Instruments during PRAGYAN 2K25 at NIT Trichy. Explored evolving power system technologies and smart grid management.</p>
+                <div class="feed-stack">
+                    <span class="fs-pill">Texas Instruments</span><span class="fs-pill">NIT Trichy</span><span class="fs-pill">Power Systems</span>
+                </div>
+                <div class="feed-footer">
+                    <span class="feed-link">NIT Trichy</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Post 33: synergy zero emission ev -->
+        <div class="feed-card" data-cat="workshop">
+            <div class="feed-card-glow"></div>
+            <div class="feed-banner" style="background:linear-gradient(135deg,rgba(16,185,129,.15),rgba(139,92,246,.1));">
+                <i class="fas fa-car-battery feed-icon" style="color:#10b981;"></i>
+                <span class="feed-badge">Workshop</span>
+            </div>
+            <div class="feed-body">
+                <div class="feed-date">Feb 2025</div>
+                <h3 class="feed-title">The Future of Luxury Zero-Emission EVs</h3>
+                <p class="feed-desc">Participated in workshop during Synergy 2025 at NIT Trichy, exploring modern battery management systems, traction controllers, and luxury EV grids.</p>
+                <div class="feed-stack">
+                    <span class="fs-pill">Electric Vehicles</span><span class="fs-pill">Zero Emission</span><span class="fs-pill">NIT Trichy</span>
+                </div>
+                <div class="feed-footer">
+                    <span class="feed-link">Synergy 2025</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Post 34: e-yantra robotics simulator -->
+        <div class="feed-card" data-cat="workshop">
+            <div class="feed-card-glow"></div>
+            <div class="feed-banner" style="background:linear-gradient(135deg,rgba(0,245,255,.15),rgba(139,92,246,.1));">
+                <i class="fas fa-space-shuttle feed-icon" style="color:#00f5ff;"></i>
+                <span class="feed-badge">Workshop</span>
+            </div>
+            <div class="feed-body">
+                <div class="feed-date">August 2024</div>
+                <h3 class="feed-title">e-Yantra Robotics Simulator Session</h3>
+                <p class="feed-desc">Session hosted by e-Yantra, IIT Bombay on robotics simulators, explaining physics engines, path planning mapping, and virtual prototyping.</p>
+                <div class="feed-stack">
+                    <span class="fs-pill">IIT Bombay</span><span class="fs-pill">e-Yantra</span><span class="fs-pill">Robotics Simulators</span>
+                </div>
+                <div class="feed-footer">
+                    <span class="feed-link">IIT Bombay × SRM</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Post 35: mechnotron 2k24 ev simulation -->
+        <div class="feed-card" data-cat="workshop">
+            <div class="feed-card-glow"></div>
+            <div class="feed-banner" style="background:linear-gradient(135deg,rgba(16,185,129,.15),rgba(0,245,255,.08));">
+                <i class="fas fa-bolt feed-icon" style="color:#10b981;"></i>
+                <span class="feed-badge">Workshop</span>
+            </div>
+            <div class="feed-body">
+                <div class="feed-date">MECHNOTRON 2K24</div>
+                <h3 class="feed-title">EV Simulation & Software Development</h3>
+                <p class="feed-desc">Completed workshop on EV modeling, simulation architectures, and software interfaces at MECHNOTRON 2K24, Coimbatore Institute of Technology.</p>
+                <div class="feed-stack">
+                    <span class="fs-pill">CIT Coimbatore</span><span class="fs-pill">EV Simulation</span><span class="fs-pill">Software Dev</span>
+                </div>
+                <div class="feed-footer">
+                    <span class="feed-link">CIT Coimbatore</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<div class="divider"></div>
+
+<!-- ===================== EXPERIENCE ===================== -->
+<section id="experience">
+    <div class="s-num">03</div>
+    <div class="s-hd">
+        <div class="s-eye reveal"><i class="fas fa-briefcase"></i> Internships</div>
+        <h2 class="s-title reveal">Professional <span>Experience</span></h2>
+    </div>
+    <div class="exp-wrap">
+        <!-- Ignite -->
+        <div class="exp-item">
+            <div class="exp-dot"></div>
+            <div class="exp-card">
+                <div class="exp-hd">
+                    <h3 class="exp-role">Embedded Systems Intern</h3>
+                    <div class="exp-period">Summer 2026</div>
+                </div>
+                <div class="exp-co"><i class="fas fa-building"></i> Ignite Innovation Techno Solutions</div>
+                <p class="exp-desc">Worked alongside teammates on IoT, edge computing, and hardware automation systems. Bridged the gap between software processing and physical hardware.</p>
+                <div class="exp-bullets">
+                    <div class="exp-b">Developed hybrid voice and vision automation systems using Raspberry Pi 4B</div>
+                    <div class="exp-b">Integrated Google Speech-to-Text API for manual overrides using background worker threads</div>
+                    <div class="exp-b">Programmed OpenCV routines to simulate ambient light sensors through webcam feeds</div>
+                    <div class="exp-b">Integrated RFID cards authentication and TCP socket communication with ESP8266 Wi-Fi nodes</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MVIC -->
+        <div class="exp-item">
+            <div class="exp-dot"></div>
+            <div class="exp-card">
+                <div class="exp-hd">
+                    <h3 class="exp-role">Intern — Industrial Instrumentation</h3>
+                    <div class="exp-period">Jun – Jul 2025</div>
+                </div>
+                <div class="exp-co"><i class="fas fa-industry"></i> MV Industrial Corporation Pvt Ltd, Bengaluru</div>
+                <p class="exp-desc">Hands-on industrial environment internship focused on rail sensor instrumentation, pressure transducers calibrating, and mechanical components testing.</p>
+                <div class="exp-bullets">
+                    <div class="exp-b">Assembled and quality-tested pressure transducers for Indian Railways engines</div>
+                    <div class="exp-b">Calibrated transducers against baseline testing OEM constraints</div>
+                    <div class="exp-b">Learned industrial circuit design, sensor interfaces, and testing workflows</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cognifyz -->
+        <div class="exp-item">
+            <div class="exp-dot"></div>
+            <div class="exp-card">
+                <div class="exp-hd">
+                    <h3 class="exp-role">Student Intern — C/C++ Programming</h3>
+                    <div class="exp-period">Aug – Sep 2025</div>
+                </div>
+                <div class="exp-co"><i class="fas fa-code"></i> Cognifyz Technologies</div>
+                <p class="exp-desc">Short term internship focusing on high performance data processing algorithms and C/C++ memory management.</p>
+                <div class="exp-bullets">
+                    <div class="exp-b">Tackled C++ algorithms optimization, vectors sorting, and pointers manipulation tasks</div>
+                    <div class="exp-b">Wrote clean, documentation-heavy C/C++ code templates for embedded integration</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<div class="divider"></div>
+
+<!-- ===================== TECHNICAL SKILLS ===================== -->
+<section id="skills">
+    <div class="s-num">04</div>
+    <div class="s-hd">
+        <div class="s-eye reveal"><i class="fas fa-tools"></i> Skills</div>
+        <h2 class="s-title reveal">Technical <span>Skills</span></h2>
+    </div>
+    <div class="skills-wrap stag">
+        <div class="sg">
+            <div class="sg-hd"><div class="sg-icon"><i class="fas fa-microchip"></i></div><span class="sg-name">Embedded Hardware</span></div>
+            <div class="sk-list">
+                <span class="sk">Arduino</span><span class="sk">ESP32</span><span class="sk">ESP8266</span><span class="sk">NodeMCU</span><span class="sk">Raspberry Pi 4B</span><span class="sk">Sensors Interfacing</span><span class="sk">GPIO Programming</span><span class="sk">I2C / SPI / UART</span><span class="sk">PCB Schematic & Layout</span><span class="sk">Pressure Transducers</span><span class="sk">Actuator Control</span><span class="sk">Power Electronics</span>
+            </div>
+        </div>
+        <div class="sg">
+            <div class="sg-hd"><div class="sg-icon"><i class="fas fa-code"></i></div><span class="sg-name">Programming & Software</span></div>
+            <div class="sk-list">
+                <span class="sk">C</span><span class="sk">C++</span><span class="sk">Embedded C</span><span class="sk">Python</span><span class="sk">Socket Programming</span><span class="sk">Multithreading</span><span class="sk">SQLite</span><span class="sk">Git & GitHub</span><span class="sk">VS Code</span><span class="sk">Linux CLI</span>
+            </div>
+        </div>
+        <div class="sg">
+            <div class="sg-hd"><div class="sg-icon"><i class="fas fa-network-wired"></i></div><span class="sg-name">Networking & IoT</span></div>
+            <div class="sk-list">
+                <span class="sk">TCP/IP</span><span class="sk">MQTT</span><span class="sk">WiFi / HTTP</span><span class="sk">Wireshark</span><span class="sk">Packet Analysis</span><span class="sk">IoT Protocol Stacks</span><span class="sk">Blynk</span><span class="sk">Node-RED</span><span class="sk">Network Diagnostics</span>
+            </div>
+        </div>
+        <div class="sg">
+            <div class="sg-hd"><div class="sg-icon"><i class="fas fa-brain"></i></div><span class="sg-name">AI / ML & Computer Vision</span></div>
+            <div class="sk-list">
+                <span class="sk">YOLOv8</span><span class="sk">OpenCV</span><span class="sk">MediaPipe</span><span class="sk">TensorFlow Lite</span><span class="sk">Google STT API</span><span class="sk">Machine Learning</span><span class="sk">Deep Learning Basics</span><span class="sk">Thermal Imaging</span><span class="sk">Edge AI</span>
+            </div>
+        </div>
+        <div class="sg">
+            <div class="sg-hd"><div class="sg-icon"><i class="fas fa-drafting-compass"></i></div><span class="sg-name">Design & Simulation Tools</span></div>
+            <div class="sk-list">
+                <span class="sk">MATLAB</span><span class="sk">Simulink</span><span class="sk">SOLIDWORKS</span><span class="sk">3D CAD Modelling</span><span class="sk">Mechanical Simulation</span><span class="sk">Circuit Simulation</span><span class="sk">Semiconductor Device Physics</span>
+            </div>
+        </div>
+    </div>
+</section>
+<div class="divider"></div>
+
+<!-- ===================== CONTACT ===================== -->
+<section id="contact">
+    <div class="s-num">05</div>
+    <div class="s-hd">
+        <div class="s-eye reveal"><i class="fas fa-satellite-dish"></i> Contact</div>
+        <h2 class="s-title reveal">Get in <span>Touch</span></h2>
+    </div>
+    <div class="contact-wrap">
+        <p class="contact-desc reveal">
+            I am always open to discussing embedded systems projects, IoT builds, internships, or hardware design collaborations. Feel free to contact me directly using any of the channels below!
+        </p>
+
+        <div class="contact-links reveal stag">
+            <a href="https://github.com/Iniyan-philomath" target="_blank" class="cl-card">
+                <div class="cl-icon"><i class="fab fa-github"></i></div> GitHub
+            </a>
+            <a href="https://www.linkedin.com/in/iniyan-p-61a2a9291" target="_blank" class="cl-card">
+                <div class="cl-icon"><i class="fab fa-linkedin-in"></i></div> LinkedIn
+            </a>
+            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=iniyanpanner@gmail.com" target="_blank" class="cl-card">
+                <div class="cl-icon"><i class="fas fa-envelope"></i></div> Email Me
+            </a>
+            <a href="tel:+918925204166" class="cl-card">
+                <div class="cl-icon"><i class="fas fa-phone"></i></div> Call Me
+            </a>
+        </div>
+
+        <div class="contact-form-wrap reveal">
+            <form id="cf" action="https://formspree.io/f/xgogleyd" method="POST">
+                <div class="fgrid">
+                    <div class="fg">
+                        <label class="flabel" for="fn">// name</label>
+                        <input class="finput" type="text" id="fn" name="name" placeholder="Your name" required>
+                    </div>
+                    <div class="fg">
+                        <label class="flabel" for="fe">// email</label>
+                        <input class="finput" type="email" id="fe" name="email" placeholder="your@email.com" required>
+                    </div>
+                    <div class="fg full">
+                        <label class="flabel" for="fm">// message</label>
+                        <textarea class="ftxt" id="fm" name="message" placeholder="Hey Iniyan, I would love to talk about..." required></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="fsub"><i class="fas fa-paper-plane"></i> Send Message</button>
+            </form>
+        </div>
+
+        <!-- Direct Contact Details -->
+        <div class="contact-info-row reveal">
+            <div class="ci">
+                <i class="fas fa-envelope"></i>
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=iniyanpanner@gmail.com" target="_blank">iniyanpanner@gmail.com</a>
+            </div>
+            <div class="ci">
+                <i class="fas fa-phone"></i>
+                <a href="tel:+918925204166">+91 8925204166</a>
+            </div>
+            <div class="ci">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Tiruchirappalli, Tamil Nadu, India</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="ft-logo">Iniyan P.</div>
+    <div class="ft-links">
+        <a href="#about">About</a>
+        <a href="#timeline-sec">Timeline</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+    </div>
+    <p class="ft-copy">© <span id="yr"></span> <span>Iniyan P.</span> · Embedded Systems Engineer · Built with <span>♥</span> and microcontrollers</p>
+</footer>
+
+<button class="btt" id="btt"><i class="fas fa-arrow-up"></i></button>
+
+<!-- ===================== SCRIPTS ===================== -->
+<script>
+// ── CONSTELLATION CANVAS ──────────────────────────
+(function(){
+    const cvs = document.getElementById('cnv'), ctx = cvs.getContext('2d');
+    let W, H, pts, mx = null, my = null;
+    const N = 100, D = 125, R = 90;
+    function resize(){ W = cvs.width = innerWidth; H = cvs.height = innerHeight; }
+    function dark(){ return document.documentElement.getAttribute('data-theme') !== 'light'; }
+    function cols(){ return dark() ? {p:'rgba(0,245,255,', l:'rgba(139,92,246,'} : {p:'rgba(91,33,182,', l:'rgba(37,99,235,'}; }
+    class P {
+        constructor(){ this.reset(); }
+        reset(){ this.x=Math.random()*W; this.y=Math.random()*H; this.vx=(Math.random()-.5)*.4; this.vy=(Math.random()-.5)*.4; this.r=Math.random()*1.5+.5; this.o=Math.random()*.5+.2; }
+        update(){
+            this.x+=this.vx; this.y+=this.vy;
+            if(this.x<0||this.x>W) this.vx*=-1;
+            if(this.y<0||this.y>H) this.vy*=-1;
+            if(mx!==null){ const dx=this.x-mx, dy=this.y-my, d=Math.sqrt(dx*dx+dy*dy); if(d<R){ const f=(R-d)/R*.5; this.vx+=dx/d*f; this.vy+=dy/d*f; const sp=Math.sqrt(this.vx*this.vx+this.vy*this.vy); if(sp>3){ this.vx=this.vx/sp*3; this.vy=this.vy/sp*3; }}}
+        }
+        draw(c){ ctx.beginPath(); ctx.arc(this.x,this.y,this.r,0,Math.PI*2); ctx.fillStyle=c.p+this.o+')'; ctx.fill(); }
+    }
+    function init(){ pts=[]; for(let i=0;i<N;i++) pts.push(new P()); }
+    function frame(){
+        ctx.clearRect(0,0,W,H);
+        const c=cols();
+        for(let i=0;i<pts.length;i++){
+            pts[i].update(); pts[i].draw(c);
+            for(let j=i+1;j<pts.length;j++){
+                const dx=pts[i].x-pts[j].x, dy=pts[i].y-pts[j].y, d=Math.sqrt(dx*dx+dy*dy);
+                if(d<D){ ctx.beginPath(); ctx.moveTo(pts[i].x,pts[i].y); ctx.lineTo(pts[j].x,pts[j].y); ctx.strokeStyle=c.l+(1-d/D)*.22+')'; ctx.lineWidth=.8; ctx.stroke(); }
+            }
+        }
+        requestAnimationFrame(frame);
+    }
+    resize(); init(); frame();
+    addEventListener('resize',()=>{ resize(); init(); });
+    addEventListener('mousemove',e=>{ mx=e.clientX; my=e.clientY; });
+    addEventListener('mouseleave',()=>{ mx=null; my=null; });
+})();
+
+// ── CUSTOM CURSOR ──────────────────────────────────
+const dot=document.getElementById('cDot'), ring=document.getElementById('cRing');
+let rx=0, ry=0, dx2=0, dy2=0;
+document.addEventListener('mousemove',e=>{ dx2=e.clientX; dy2=e.clientY; dot.style.left=dx2+'px'; dot.style.top=dy2+'px'; });
+(function animR(){ rx+=(dx2-rx)*.13; ry+=(dy2-ry)*.13; ring.style.left=rx+'px'; ring.style.top=ry+'px'; requestAnimationFrame(animR); })();
+
+// ── THEME TOGGLE ───────────────────────────────────
+const html=document.documentElement, thBtn=document.getElementById('themeBtn'), thIco=document.getElementById('themeIco');
+function applyTheme(t){ html.setAttribute('data-theme',t); thIco.className=t==='dark'?'fas fa-moon':'fas fa-sun'; localStorage.setItem('theme',t); }
+thBtn.addEventListener('click',()=>applyTheme(html.getAttribute('data-theme')==='dark'?'light':'dark'));
+applyTheme(localStorage.getItem('theme')||'dark');
+
+// ── SCROLL NAV ACTIVE & BACK TO TOP ────────────────
+const navEl=document.getElementById('nav'), nls=document.querySelectorAll('.nav-link'), secs=document.querySelectorAll('section[id]');
+window.addEventListener('scroll',()=>{
+    navEl.classList.toggle('scrolled',scrollY>60);
+    let cur=''; secs.forEach(s=>{ if(scrollY>=s.offsetTop-130) cur=s.id; });
+    nls.forEach(l=>{ l.classList.toggle('active',l.getAttribute('href')==='#'+cur); });
+    document.getElementById('btt').classList.toggle('vis',scrollY>400);
+});
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click',e=>{
+        const t=document.querySelector(a.getAttribute('href'));
+        if(t){ e.preventDefault(); t.scrollIntoView({behavior:'smooth'}); document.getElementById('mobMenu').classList.remove('open'); }
+    });
+});
+
+// ── HAMBURGER / MOBILE MENU ───────────────────────
+document.getElementById('hbg').addEventListener('click',()=>document.getElementById('mobMenu').classList.toggle('open'));
+document.querySelectorAll('.mob-menu a').forEach(a=>a.addEventListener('click',()=>document.getElementById('mobMenu').classList.remove('open')));
+
+// ── HERO TYPEWRITER ────────────────────────────────
+const phrases=['Embedded Systems Engineer','IoT Developer','Hardware Enthusiast','EV Systems Explorer','Computer Vision Builder','VLSI Enthusiast','Real-Time Systems Dev'];
+const twEl=document.getElementById('twTxt');
+let pi=0,ci=0,del=false;
+function type(){ const p=phrases[pi]; if(!del){ twEl.textContent=p.slice(0,++ci); if(ci===p.length){ setTimeout(()=>{ del=true; type(); },2400); return; } } else { twEl.textContent=p.slice(0,--ci); if(ci===0){ del=false; pi=(pi+1)%phrases.length; } } setTimeout(type,del?42:78); }
+setTimeout(type,900);
+
+// ── SCROLL REVEAL OBSERVER ────────────────────────
+const io=new IntersectionObserver(entries=>{ entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('vis'); io.unobserve(e.target); }}); },{ threshold:.1, rootMargin:'0px 0px -50px 0px' });
+document.querySelectorAll('.reveal,.s-eye,.s-title,.s-sub,.feed-card,.sg,.exp-item,.stag,.stat-grid').forEach(el=>io.observe(el));
+
+// ── ANIMATED COUNTERS ──────────────────────────────
+const co=new IntersectionObserver(entries=>{ entries.forEach(e=>{ if(e.isIntersecting){ const el=e.target, t=parseFloat(el.dataset.target), dec=t%1!==0?1:0, dur=1500, s=performance.now(); (function u(n){ const p=Math.min((n-s)/dur,1), ea=1-Math.pow(1-p,3); el.textContent=dec>0?(+((t*ea).toFixed(dec))).toFixed(dec):Math.floor(t*ea); if(p<1) requestAnimationFrame(u); else el.textContent=dec>0?t.toFixed(dec):t; })(s); co.unobserve(el); }}); },{ threshold:.5 });
+document.querySelectorAll('.sc-num[data-target]').forEach(el=>co.observe(el));
+
+// ── BACK TO TOP CLICK ─────────────────────────────
+document.getElementById('btt').addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+// ── CONTACT FORM SUBMIT ────────────────────────────
+document.getElementById('cf').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const btn = this.querySelector('.fsub');
+    const form = this;
+
+    // Loading state
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+    btn.style.background = 'linear-gradient(135deg,#6366f1,#4f46e5)';
+
+    try {
+        const response = await fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: { 'Accept': 'application/json' }
+        });
+
+        if (response.ok) {
+            // Success
+            btn.innerHTML = '<i class="fas fa-check"></i> Sent! I\'ll reply soon.';
+            btn.style.background = 'linear-gradient(135deg,#10b981,#059669)';
+            form.reset();
+            setTimeout(() => {
+                btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Message';
+                btn.style.background = '';
+                btn.disabled = false;
+            }, 4000);
+        } else {
+            // Formspree error
+            btn.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Failed. Try again.';
+            btn.style.background = 'linear-gradient(135deg,#ef4444,#dc2626)';
+            setTimeout(() => {
+                btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Message';
+                btn.style.background = '';
+                btn.disabled = false;
+            }, 3500);
+        }
+    } catch (err) {
+        // Network error
+        btn.innerHTML = '<i class="fas fa-wifi"></i> No connection. Try again.';
+        btn.style.background = 'linear-gradient(135deg,#f59e0b,#d97706)';
+        setTimeout(() => {
+            btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Message';
+            btn.style.background = '';
+            btn.disabled = false;
+        }, 3500);
+    }
+});
+
+// ── DYNAMIC TIMELINE / FEED FILTER ────────────────
+const filterBtns = document.querySelectorAll('.feed-btn');
+const feedCards = document.querySelectorAll('.feed-card');
+
+function filterFeed() {
+    const activeFilter = document.querySelector('.feed-btn.active').dataset.filter;
+
+    feedCards.forEach(card => {
+        const category = card.dataset.cat;
+        const matchesFilter = activeFilter === 'all' || category.includes(activeFilter);
+
+        if (matchesFilter) {
+            card.classList.remove('hidden');
+            setTimeout(() => { card.classList.add('vis'); }, 50);
+        } else {
+            card.classList.add('hidden');
+            card.classList.remove('vis');
+        }
+    });
+}
+
+filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        filterFeed();
+    });
+});
+
+// ── 3D TILT EFFECT ON CARDS ────────────────────────
+document.querySelectorAll('.feed-card, .sc, .exp-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+        const r=card.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top;
+        const tx=((y-r.height/2)/r.height)*7, ty=((x-r.width/2)/r.width)*-7;
+        card.style.transform=`translateY(-8px) scale(1.015) perspective(700px) rotateX(${tx}deg) rotateY(${ty}deg)`;
+    });
+    card.style.transition = 'transform 0.15s ease-out, border-color 0.3s, box-shadow 0.3s';
+    card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+        card.style.transition = 'transform 0.4s ease, border-color 0.3s, box-shadow 0.3s';
+    });
+});
+
+// ── MAGNETIC BUTTONS ───────────────────────────────
+document.querySelectorAll('.btn, .cl-card').forEach(b => {
+    b.addEventListener('mousemove', e => {
+        const r=b.getBoundingClientRect(), x=e.clientX-r.left-r.width/2, y=e.clientY-r.top-r.height/2;
+        b.style.transform=`translate(${x*.16}px, ${y*.16}px) translateY(-3px)`;
+    });
+    b.addEventListener('mouseleave', () => {
+        b.style.transform = '';
+    });
+});
+</script>
+    </body>
+</html>
